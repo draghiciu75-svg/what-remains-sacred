@@ -27,23 +27,18 @@
     font-size: 1.125rem;
   }
   .wrap { max-width: 680px; margin: 0 auto; padding: 0 1.5rem; }
+  nav {
+    padding: 2rem 0 0;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  nav a { color: var(--muted); text-decoration: none; margin-right: 1.1rem; }
+  nav a:hover, nav a.active { color: var(--accent); }
   header {
-    padding: 4.5rem 0 3rem;
+    padding: 2.5rem 0 3rem;
     border-bottom: 1px solid var(--line);
   }
-  .nav {
-    font-family: system-ui, -apple-system, sans-serif;
-    font-size: 0.75rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin-bottom: 1.75rem;
-  }
-  .nav a {
-    color: var(--accent);
-    text-decoration: none;
-  }
-  .nav a:hover { text-decoration: underline; }
   .eyebrow {
     font-family: system-ui, -apple-system, sans-serif;
     font-size: 0.75rem;
@@ -106,8 +101,15 @@
 </head>
 <body>
 <div class="wrap">
+  <nav>
+    <a href="index.html" class="active">Home</a>
+    <a href="daily.html">Daily</a>
+    <a href="questions.html">Questions</a>
+    <a href="journal.html">Journal</a>
+    <a href="videos.html">Videos</a>
+  </nav>
+
   <header>
-    <div class="nav"><a href="daily.html">Daily</a> · <a href="questions.html">Questions</a> · <a href="#essays">Essays</a></div>
     <div class="eyebrow">What Remains Sacred</div>
     <h1>Where human depth still has room in the age of optimization.</h1>
     <p class="hero-lead">You do not need a spiritual life, a religious past, or an interest in God to care about meaning, suffering, responsibility, and what is left when the usual answers are gone.</p>
