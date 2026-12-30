@@ -3,71 +3,234 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Privacy — What Remains Sacred</title>
-<meta name="description" content="How personal data is handled on What Remains Sacred.">
+<title>Privacy Policy — What Remains Sacred</title>
+<meta name="description" content="How What Remains Sacred handles emails, offline journal entries, bookings, and payments.">
+<meta property="og:url" content="https://draghiciu75-svg.github.io/what-remains-sacred/privacy.html">
 <style>
-  :root { --bg: #f7f4ef; --text: #1c1917; --muted: #57534e; --accent: #7c5e3c; --line: #e7e2db; }
+  :root {
+    --ink: #172923;
+    --green: #142d27;
+    --green2: #23473d;
+    --gold: #bd9564;
+    --gold-ink: #7d5729;
+    --paper: #f6f3ed;
+    --white: #fffefa;
+    --muted: #5a6660;
+    --line: #dedbd2;
+    --serif: "Fraunces", Georgia, "Iowan Old Style", serif;
+    --sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: Georgia, "Iowan Old Style", serif; background: var(--bg); color: var(--text); line-height: 1.7; font-size: 1.125rem; }
-  .wrap { max-width: 680px; margin: 0 auto; padding: 0 1.5rem; }
-  nav { padding: 2rem 0 0; font-family: system-ui, sans-serif; font-size: 0.85rem; }
-  nav a { color: var(--muted); text-decoration: none; margin-right: 1.1rem; }
-  nav a:hover { color: var(--accent); }
-  header { padding: 2.5rem 0 2rem; border-bottom: 1px solid var(--line); }
-  h1 { font-size: clamp(1.9rem, 5vw, 2.4rem); font-weight: 500; margin: 1rem 0 0.5rem; }
-  article { padding: 2.5rem 0; }
-  h2 { font-size: 1.35rem; font-weight: 500; margin: 2rem 0 0.75rem; }
-  p, li { margin-bottom: 1rem; }
-  ul { padding-left: 1.25rem; margin-bottom: 1rem; }
-  footer { padding: 2.5rem 0 3rem; font-family: system-ui, sans-serif; font-size: 0.9rem; color: var(--muted); }
-  footer a { color: var(--accent); text-decoration: none; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--paper); color: var(--ink);
+    font: 16px/1.75 var(--sans); -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--green); text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 3px; }
+  a:hover { color: var(--gold-ink); }
+  .shell { width: min(1140px, calc(100% - 48px)); margin-inline: auto; }
+  .narrow { width: min(760px, calc(100% - 48px)); margin-inline: auto; }
+
+  .site-header {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(246, 243, 237, 0.96);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(20, 45, 39, 0.1);
+  }
+  .nav-wrap { height: 74px; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+  .brand { font: 700 1.12rem/1 var(--serif); letter-spacing: 0.04em; text-decoration: none; color: var(--green); text-transform: uppercase; }
+  .primary-nav { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+  .primary-nav a { text-decoration: none; font-size: 0.88rem; font-weight: 600; color: #4e5b54; }
+  .primary-nav a:hover, .primary-nav a.active { color: var(--green); text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 6px; }
+  .primary-nav .nav-cta { padding: 10px 20px; background: var(--green); color: #fff; border-radius: 999px; text-decoration: none; }
+  .primary-nav .nav-cta:hover { background: var(--green2); color: #fff; text-decoration: none; }
+
+  .page-intro {
+    padding: 64px 0 54px;
+    background: linear-gradient(110deg, #142d27 0%, #1d3f36 65%, #23473d 100%);
+    color: #fffefa;
+  }
+  .eyebrow {
+    text-transform: uppercase; letter-spacing: 0.16em; font-size: 0.72rem;
+    font-weight: 800; color: var(--gold); margin-bottom: 12px;
+  }
+  .page-intro h1 {
+    font: 500 clamp(2rem, 4.2vw, 3.1rem)/1.12 var(--serif);
+    letter-spacing: -0.025em; margin-bottom: 12px; color: #fffefa;
+  }
+  .page-intro .meta { color: rgba(255, 254, 250, 0.78); font-size: 0.92rem; margin: 0; }
+
+  main section.body-sec { padding: 52px 0 76px; background: var(--white); }
+  .callout {
+    background: #efeae0;
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--gold);
+    border-radius: 6px;
+    padding: 18px 22px;
+    margin: 0 0 32px;
+  }
+  .callout p { margin: 0; color: var(--ink); font-size: 0.96rem; }
+
+  h2 {
+    font: 500 1.48rem/1.25 var(--serif);
+    color: var(--green);
+    margin: 34px 0 12px;
+    padding-top: 22px;
+    border-top: 1px solid var(--line);
+  }
+  h2:first-of-type { margin-top: 8px; padding-top: 0; border-top: 0; }
+  p { color: #2c3a36; margin-bottom: 1rem; font-size: 1.01rem; }
+  ul { margin: 0 0 1.15rem 1.35rem; color: #2c3a36; }
+  li { margin-bottom: 0.5rem; }
+  code.ph {
+    background: #efeae0;
+    color: var(--gold-ink);
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.88em;
+  }
+
+  .summary-box {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 20px 24px;
+    margin: 22px 0;
+  }
+
+  .site-footer { background: #0e211c; color: #fff; padding: 48px 0 28px; }
+  .footer-main { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 36px; padding-bottom: 30px; }
+  .footer-main p { color: rgba(255, 255, 255, 0.72); font-size: 0.86rem; margin-top: 10px; max-width: 340px; }
+  .footer-links { display: grid; align-content: start; gap: 8px; }
+  .footer-links a { font-size: 0.84rem; color: rgba(255, 255, 255, 0.78); text-decoration: none; }
+  .footer-links a:hover { color: #e2c59d; }
+  .footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.16); padding-top: 18px;
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px;
+    color: rgba(255, 255, 255, 0.65); font-size: 0.78rem;
+  }
+  .footer-bottom a { color: #e2c59d; text-decoration: underline; text-underline-offset: 3px; }
+  @media (max-width: 720px) {
+    .nav-wrap { height: auto; padding: 14px 0; }
+    .footer-main { grid-template-columns: 1fr; }
+  }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <nav>
-    <a href="index.html">Home</a>
-    <a href="daily.html">Daily</a>
-    <a href="questions.html">Questions</a>
-    <a href="journal.html">Journal</a>
-    <a href="videos.html">Videos</a>
-    <a href="about.html">About</a>
-  </nav>
-  <header>
-    <h1>Privacy</h1>
-    <p style="color: var(--muted); font-size: 0.95rem;">Last updated 30 December 2026</p>
-  </header>
-  <article>
-    <h2>Who is responsible</h2>
-    <p>Constantin Daniel Ziegler is the controller for personal data processed through this site. Contact: <a href="mailto:11constantindan@gmail.com">11constantindan@gmail.com</a>.</p>
 
-    <h2>What data is processed</h2>
-    <p>When you write by email or book a conversation, I may receive:</p>
-    <ul>
-      <li>Your name and email address</li>
-      <li>The content of your message</li>
-      <li>Any details you choose to share about your experiences or questions</li>
-    </ul>
-    <p>No account is required. No cookies are used for tracking. The journal page stores entries only in your browser.</p>
+<header class="site-header">
+  <div class="shell nav-wrap">
+    <a class="brand" href="index.html">“What Remains Sacred”</a>
+    <nav class="primary-nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="daily.html">Daily</a>
+      <a href="questions.html">Questions</a>
+      <a href="journal.html">Journal</a>
+      <a href="videos.html">Videos</a>
+      <a href="about.html">About</a>
+      <a class="nav-cta" href="mailto:11constantindan@gmail.com">Let’s talk</a>
+    </nav>
+  </div>
+</header>
 
-    <h2>Why and on what basis</h2>
-    <p>I process this data solely to reply to you and, if you book one, to prepare for and conduct a conversation. The lawful basis is your consent (Article 6(1)(a) GDPR).</p>
+<main>
+  <section class="page-intro">
+    <div class="narrow">
+      <p class="eyebrow">Privacy Policy</p>
+      <h1>Privacy, without the fine-print fog.</h1>
+      <p class="meta">Effective date: December 30, 2026 · Intended primarily for readers and clients in the United States</p>
+    </div>
+  </section>
 
-    <h2>How long it is kept</h2>
-    <p>Emails are kept only as long as needed to respond and, if relevant, to complete a booked conversation. After that they are deleted unless you ask otherwise.</p>
+  <section class="body-sec">
+    <div class="narrow">
+      <div class="callout">
+        <p><strong>Short version:</strong> No tracking ads, no data sales, and no accounts. The private journal stays inside your own browser. I only receive personal details you choose to email me or enter when booking a paid conversation.</p>
+      </div>
 
-    <h2>Who sees it</h2>
-    <p>No data is sold or shared with third parties for marketing. Email is handled through the provider I use to receive messages. Paid conversations are booked through a scheduling service that receives only the details needed to arrange the call.</p>
+      <h2>1. Who runs this site</h2>
+      <p>“What Remains Sacred” (<code>draghiciu75-svg.github.io/what-remains-sacred/</code>) is independently operated by <strong>Constantin Daniel Ziegler</strong> <code class="ph">[Legal Business Name / LLC, if applicable]</code>, based in <code class="ph">[City, State, USA]</code>.</p>
+      <p>Contact email: <a href="mailto:11constantindan@gmail.com">11constantindan@gmail.com</a><br>
+      Mailing address (for formal notices or future email-list compliance): <code class="ph">[Business Mailing Address or P.O. Box, City, State, ZIP]</code></p>
 
-    <h2>Your rights</h2>
-    <p>You may request access, correction, deletion, or restriction of your data, and you may withdraw consent at any time. Withdrawal does not affect processing that took place before the withdrawal. You may also lodge a complaint with a supervisory authority.</p>
+      <h2>2. Information collected (and not collected)</h2>
+      <ul>
+        <li><strong>Browsing:</strong> This is a static website hosted on GitHub Pages. It sets no advertising cookies, runs no cross-site tracking, and builds no visitor profiles. GitHub may log basic technical request data (such as IP address, browser type, and timestamp) to deliver and protect the site under its own privacy statement.</li>
+        <li><strong>Private Journal (<code>journal.html</code>):</strong> Everything you type into the journal lives locally in your browser (using <code>localStorage</code>) on your own device. Nothing is uploaded to or stored on a remote server. Clearing browser storage deletes those entries.</li>
+        <li><strong>Emails you send:</strong> When you write to <a href="mailto:11constantindan@gmail.com">11constantindan@gmail.com</a>, I receive your email address, display name, and whatever you include—which may reflect personal values, worldviews, grief, or major life transitions. <em>Please omit highly sensitive details (such as medical records, financial account numbers, Social Security numbers, or emergency situations) from an initial email.</em></li>
+        <li><strong>Paid 60-minute conversations:</strong> If you book a call, I receive your scheduling details (name, email, time zone, chosen time) and payment confirmation details (date, amount, billing name/email). I do <strong>not</strong> see or store full card or bank numbers. Calls are not recorded unless both sides agree in writing beforehand.</li>
+        <li><strong>Optional email list (if enabled):</strong> If you subscribe to future essay notes, I collect only your email address to send those updates, with a working one-click unsubscribe link and physical mailing address on every message.</li>
+      </ul>
 
-    <h2>Contact</h2>
-    <p>Questions about this notice: <a href="mailto:11constantindan@gmail.com">11constantindan@gmail.com</a>.</p>
-  </article>
-  <footer>
-    <p><a href="index.html">← Back to What Remains Sacred</a> · <a href="terms.html">Terms</a></p>
-  </footer>
-</div>
+      <h2>3. How your information is used</h2>
+      <ul>
+        <li>To read and answer your messages (as time allows).</li>
+        <li>To schedule, confirm, hold, or reschedule paid 60-minute video calls.</li>
+        <li>To deliver purchased digital guides and handle support or refund requests.</li>
+        <li>To maintain required tax, invoicing, and bookkeeping records.</li>
+        <li><strong>Anonymized theme notes only:</strong> I may jot down broad, recurring questions to shape future essays or workbooks. Those notes contain no names, dates, contact details, or identifying stories.</li>
+      </ul>
+
+      <h2>4. Third-party providers</h2>
+      <p>I do not sell, rent, or trade personal data, and I do not share it for third-party marketing. Data passes through external service providers only as needed to host the site, handle email, book calls, or process payments:</p>
+      <ul>
+        <li><strong>GitHub Pages</strong> — static site hosting and delivery.</li>
+        <li><strong>Google (Gmail)</strong> — email delivery for <code>11constantindan@gmail.com</code>.</li>
+        <li><strong>Scheduling &amp; video tools</strong> (only if you book a call) — such as Cal.com or the video-call tool named in your confirmation email.</li>
+        <li><strong>Payment &amp; digital checkout providers</strong> (only if you buy something) — such as Stripe, PayPal, or the checkout platform shown at purchase.</li>
+      </ul>
+      <p>Each provider processes data under its own privacy policy and may operate servers in the United States or internationally.</p>
+
+      <h2>5. Retention</h2>
+      <ul>
+        <li><strong>Email correspondence:</strong> Kept as long as reasonably needed to reply and follow up, then periodically removed or deleted sooner upon request.</li>
+        <li><strong>Scheduling records:</strong> Periodically cleared once a call concludes and no follow-up remains.</li>
+        <li><strong>Billing &amp; tax records:</strong> Retained as required by US federal and state tax/accounting law (typically 3 to 7 years), even if you later ask for conversational emails to be deleted.</li>
+      </ul>
+
+      <h2>6. Your choices &amp; state privacy rights</h2>
+      <p>Wherever you live in the US, you may email <a href="mailto:11constantindan@gmail.com">11constantindan@gmail.com</a> to request access to, correction of, or deletion of personal correspondence or booking data I hold (subject to statutory tax/legal recordkeeping). I aim to reply within 30 days.</p>
+      <p>Several US states (including California, Virginia, Colorado, and Texas) grant residents specific privacy rights. As an independent small site, “What Remains Sacred” typically falls below revenue and volume thresholds for comprehensive state privacy statutes; even so, we do <strong>not</strong> “sell” or “share” personal data for cross-context behavioral advertising and use no targeted cross-site trackers (Global Privacy Control and Do Not Track signals require no separate opt-out here).</p>
+      <p><strong>Visitors outside the United States (including EEA/UK):</strong> This site and its paid sessions are aimed primarily at adults in the US. If you email from abroad and voluntarily share personal views or experiences, you consent to processing in the US strictly to answer your message, and you may withdraw consent or request deletion anytime via <a href="mailto:11constantindan@gmail.com">11constantindan@gmail.com</a>.</p>
+
+      <h2>7. Minors &amp; children’s privacy</h2>
+      <p>This site and its paid conversations are intended for adults aged <strong>18 and older</strong>. I do not knowingly collect personal information from anyone under 18 (or under 13 under COPPA). If you believe a minor has submitted information, contact me for prompt removal.</p>
+
+      <h2>8. Security</h2>
+      <p>This site runs over HTTPS, and I use reasonable safeguards (strong authentication and minimal data storage) to protect email and billing accounts. Because no online transmission is completely immune to risk, please avoid emailing highly sensitive personal records.</p>
+
+      <h2>9. Changes &amp; contact</h2>
+      <p>Material changes will be posted here with a revised effective date. Questions or data requests: <a href="mailto:11constantindan@gmail.com">11constantindan@gmail.com</a>.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="shell footer-main">
+    <div>
+      <a class="brand" href="index.html" style="color:#fff;">“What Remains Sacred”</a>
+      <p>Independent. Founder-led. Open to honest questions—and the occasional excellent coffee.</p>
+    </div>
+    <div class="footer-links">
+      <a href="daily.html">Daily Notes</a>
+      <a href="questions.html">Reader Q&amp;A</a>
+      <a href="journal.html">Private Journal</a>
+      <a href="videos.html">Short Reflections</a>
+      <a href="about.html">About</a>
+    </div>
+    <div class="footer-links">
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms &amp; Refunds</a>
+      <a href="mailto:11constantindan@gmail.com">Write to me ↗</a>
+    </div>
+  </div>
+  <div class="shell footer-bottom">
+    <span>Not therapy or medical advice. In acute crisis (US): call or text 988, or call 911. Outside the US: 112 (EU). © 2026 Constantin Daniel Ziegler.</span>
+    <span>If you still want to talk inside Christian language → <a href="https://draghiciu75-svg.github.io/not-your-church-faith/">Not Your Church</a></span>
+  </div>
+</footer>
+
 </body>
 </html>
