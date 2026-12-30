@@ -17,18 +17,18 @@ SITE = Path(__file__).parent.name
 CACHE = Path(".build-cache")
 
 STYLES = {
-    "not-your-church": {
-        "bg": "#0f1419",
-        "text": "#e8e6e3",
-        "muted": "#9a948c",
-        "accent": "#c4a574",
-        "line": "#2a323c",
+    "not-your-church-faith": {
+        "bg": "#fffcf6",
+        "text": "#1e293b",
+        "muted": "#64748b",
+        "accent": "#d96b00",
+        "line": "#e7dfd0",
         "title": "Not Your Church",
         "daily_intro": "Short notes on Mondays, Wednesdays, and Fridays. One honest observation and one question.",
-        "questions_intro": "Anonymized questions from readers, answered at length. Newest first.",
+        "questions_intro": "Questions answered at length. Newest first.",
         "footer_note": "Independent. Founder-led. Not therapy.",
         "meta_daily": "Short, honest notes on faith, doubt, and what remains when help was promised but never arrived.",
-        "meta_questions": "Anonymized questions and longer answers about faith, doubt, and broken promises of help.",
+        "meta_questions": "Questions and longer answers about faith, doubt, and broken promises of help.",
     },
     "what-remains-sacred": {
         "bg": "#f7f4ef",
@@ -38,12 +38,30 @@ STYLES = {
         "line": "#e7e2db",
         "title": "What Remains Sacred",
         "daily_intro": "Short notes on Tuesdays, Thursdays, and Saturdays. One honest observation and one question. No religious framing required.",
-        "questions_intro": "Anonymized questions from readers, answered at length. Newest first. No religious framing required.",
+        "questions_intro": "Questions answered at length. Newest first. No religious framing required.",
         "footer_note": "Independent. Founder-led.",
         "meta_daily": "Short notes on meaning, suffering, and ordinary life without requiring belief.",
-        "meta_questions": "Anonymized questions and longer answers about meaning, suffering, and ordinary life without requiring belief.",
+        "meta_questions": "Questions and longer answers about meaning, suffering, and ordinary life without requiring belief.",
     },
 }
+
+NAV = '''  <nav>
+    <a href="index.html">Home</a>
+    <a href="daily.html"{daily_active}>Daily</a>
+    <a href="questions.html"{questions_active}>Questions</a>
+    <a href="journal.html">Journal</a>
+    <a href="videos.html">Videos</a>
+    <a href="about.html">About</a>
+  </nav>'''
+
+NAV_CSS = '''  nav {{
+    padding: 2rem 0 0;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }}
+  nav a {{ color: var(--muted); text-decoration: none; margin-right: 1.1rem; }}
+  nav a:hover, nav a.active {{ color: var(--accent); }}'''
 
 def file_hash(path: Path) -> str:
     if not path.exists():
@@ -102,6 +120,7 @@ def render_daily(blocks, s):
     {paras}{q}
   </article>''')
     notes_html = "\n\n".join(notes)
+    nav = NAV.format(daily_active=' class="active"', questions_active="")
     return f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -126,8 +145,8 @@ def render_daily(blocks, s):
     font-size: 1.125rem;
   }}
   .wrap {{ max-width: 680px; margin: 0 auto; padding: 0 1.5rem; }}
-  header {{ padding: 3.5rem 0 2rem; border-bottom: 1px solid var(--line); }}
-  .back {{ font-family: system-ui, sans-serif; font-size: 0.85rem; color: var(--accent); text-decoration: none; }}
+{NAV_CSS}
+  header {{ padding: 2.5rem 0 2rem; border-bottom: 1px solid var(--line); }}
   h1 {{ font-size: clamp(1.9rem, 5vw, 2.4rem); font-weight: 500; margin: 1rem 0 0.5rem; letter-spacing: -0.02em; }}
   .intro {{ color: var(--muted); font-size: 1rem; margin-top: 0.5rem; }}
   .note {{ padding: 2.25rem 0; border-bottom: 1px solid var(--line); }}
@@ -142,8 +161,8 @@ def render_daily(blocks, s):
 </head>
 <body>
 <div class="wrap">
+{nav}
   <header>
-    <a class="back" href="index.html">← {s["title"]}</a>
     <h1>Daily</h1>
     <p class="intro">{s["daily_intro"]}</p>
   </header>
@@ -171,6 +190,7 @@ def render_questions(blocks, s):
     {paras}
   </article>''')
     qas_html = "\n\n".join(qas)
+    nav = NAV.format(daily_active="", questions_active=' class="active"')
     return f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -195,8 +215,8 @@ def render_questions(blocks, s):
     font-size: 1.125rem;
   }}
   .wrap {{ max-width: 680px; margin: 0 auto; padding: 0 1.5rem; }}
-  header {{ padding: 3.5rem 0 2rem; border-bottom: 1px solid var(--line); }}
-  .back {{ font-family: system-ui, sans-serif; font-size: 0.85rem; color: var(--accent); text-decoration: none; }}
+{NAV_CSS}
+  header {{ padding: 2.5rem 0 2rem; border-bottom: 1px solid var(--line); }}
   h1 {{ font-size: clamp(1.9rem, 5vw, 2.4rem); font-weight: 500; margin: 1rem 0 0.5rem; letter-spacing: -0.02em; }}
   .intro {{ color: var(--muted); font-size: 1rem; margin-top: 0.5rem; }}
   .qa {{ padding: 2.25rem 0; border-bottom: 1px solid var(--line); }}
@@ -210,8 +230,8 @@ def render_questions(blocks, s):
 </head>
 <body>
 <div class="wrap">
+{nav}
   <header>
-    <a class="back" href="index.html">← {s["title"]}</a>
     <h1>Questions</h1>
     <p class="intro">{s["questions_intro"]}</p>
   </header>
