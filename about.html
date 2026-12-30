@@ -4,116 +4,216 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>About — What Remains Sacred</title>
-<meta name="description" content="Who is behind What Remains Sacred, and why a former theology student built a space that doesn't require religion or spirituality.">
+<meta name="description" content="I'm Constantin. I studied theology. And, somewhat inconveniently, I still have questions.">
 <style>
   :root {
-    --bg: #f7f4ef;
-    --surface: #fff;
+    --bg: #f6f2eb;
+    --bg-soft: #efe9df;
+    --surface: #ffffff;
     --text: #1c1917;
-    --muted: #57534e;
-    --accent: #7c5e3c;
-    --line: #e7e2db;
+    --muted: #5c554e;
+    --accent: #855832;
+    --line: #e4ddd3;
+    --radius: 14px;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
     font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
     background: var(--bg);
     color: var(--text);
-    line-height: 1.65;
-    font-size: 1.125rem;
+    line-height: 1.72;
+    font-size: 1.1rem;
   }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .sans { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(246, 242, 235, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .topbar-inner {
+    max-width: 1060px;
+    margin: 0 auto;
+    padding: 1rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .brand {
+    font-size: 0.82rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .brand:hover { text-decoration: none; }
+  nav { display: flex; flex-wrap: wrap; gap: 1.25rem; font-size: 0.9rem; }
+  nav a { color: var(--muted); }
+  nav a:hover, nav a.active { color: var(--accent); text-decoration: none; font-weight: 500; }
+
   .wrap { max-width: 680px; margin: 0 auto; padding: 0 1.5rem; }
-  nav {
-    padding: 2rem 0 0;
-    font-family: system-ui, -apple-system, sans-serif;
-    font-size: 0.85rem;
-    color: var(--muted);
-  }
-  nav a { color: var(--muted); text-decoration: none; margin-right: 1.1rem; }
-  nav a:hover, nav a.active { color: var(--accent); }
   header {
-    padding: 3rem 0 2.5rem;
+    padding: 4rem 0 2.5rem;
     border-bottom: 1px solid var(--line);
   }
   .eyebrow {
-    font-family: system-ui, -apple-system, sans-serif;
-    font-size: 0.75rem;
-    letter-spacing: 0.14em;
+    font-size: 0.76rem;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
     color: var(--accent);
+    font-weight: 600;
     margin-bottom: 1rem;
   }
   h1 {
-    font-size: clamp(2rem, 5vw, 2.75rem);
+    font-size: clamp(2.1rem, 5vw, 2.9rem);
     font-weight: 500;
     line-height: 1.15;
     letter-spacing: -0.02em;
-    margin-bottom: 1rem;
   }
-  .lead {
-    color: var(--muted);
-    font-size: 1.05rem;
-    max-width: 38em;
-  }
+
   section { padding: 3rem 0; border-bottom: 1px solid var(--line); }
   h2 {
-    font-size: 1.4rem;
+    font-size: 1.45rem;
     font-weight: 500;
-    margin-bottom: 1.15rem;
+    margin-bottom: 1.2rem;
     letter-spacing: -0.01em;
   }
-  p { margin-bottom: 1.15rem; }
+  p { margin-bottom: 1.2rem; }
   p:last-child { margin-bottom: 0; }
+  .signoff {
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+    font-style: italic;
+    color: var(--text);
+  }
+
+  .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+  .meta-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 1.25rem;
+  }
+  .meta-card strong {
+    display: block;
+    font-size: 0.95rem;
+    color: var(--accent);
+    margin-bottom: 0.25rem;
+  }
+  .meta-card span {
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+  .btn {
+    display: inline-block;
+    padding: 0.8rem 1.45rem;
+    border-radius: 999px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 0.92rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .btn:hover { background: #6f4726; text-decoration: none; }
+
   footer {
-    padding: 3rem 0 4rem;
-    font-family: system-ui, -apple-system, sans-serif;
+    padding: 2.5rem 0 4rem;
     font-size: 0.9rem;
     color: var(--muted);
   }
-  footer a { color: var(--accent); text-decoration: none; }
-  footer a:hover { text-decoration: underline; }
   .cross {
     margin-top: 1.5rem;
     padding-top: 1.5rem;
     border-top: 1px solid var(--line);
   }
+  @media (max-width: 560px) {
+    .meta-grid { grid-template-columns: 1fr; }
+  }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <nav>
-    <a href="index.html">Home</a>
-    <a href="daily.html">Daily</a>
-    <a href="questions.html">Questions</a>
-    <a href="journal.html">Journal</a>
-    <a href="videos.html">Videos</a>
-    <a href="about.html" class="active">About</a>
-  </nav>
 
+<div class="topbar">
+  <div class="topbar-inner">
+    <a href="index.html" class="brand sans">What Remains Sacred</a>
+    <nav class="sans">
+      <a href="index.html">Home</a>
+      <a href="daily.html">Daily</a>
+      <a href="questions.html">Questions</a>
+      <a href="journal.html">Journal</a>
+      <a href="videos.html">Videos</a>
+      <a href="about.html" class="active">About</a>
+    </nav>
+  </div>
+</div>
+
+<div class="wrap">
   <header>
-    <div class="eyebrow">What Remains Sacred · About</div>
-    <h1>The best human questions don't require a religious dress code.</h1>
-    <p class="lead">Constantin Daniel Ziegler · Writer · 20+ years of listening through loss, doubt, and life transitions.</p>
+    <div class="eyebrow sans">A personal introduction</div>
+    <h1>I’m Constantin. I studied theology. And, somewhat inconveniently, I still have questions.</h1>
   </header>
 
   <section>
-    <h2>How I got here</h2>
-    <p>I was trained as a theologian—which is a slightly ironic credential for a website that asks nothing of your beliefs—and spent two decades sitting with people through grief, doubt, and major life transitions.</p>
-    <p>That work taught me two things: I don't have all the answers, and the questions that actually keep people awake at 2 a.m. belong to everyone. Meaning, finitude, ethics, suffering, and how to live an ordinary Tuesday without losing your mind do not require a spiritual framework to be taken seriously.</p>
+    <p>I hold a Master of Arts in Theology, earned in Germany—a slightly ironic credential for a website that asks nothing of your beliefs. I went on to work with organisations in both Germany and the United States, meeting people whose lives, convictions, hopes, and doubts were often very different from my own.</p>
+    <p>Over the years, I met people who found a home in religion, people who struggled to remain in it, people who had walked away and were trying to make sense of what remained, and people who had never been religious in the first place.</p>
+    <p>They rarely behaved like the neat examples in textbooks. Real human beings have an unfortunate habit of being more complicated than the theories we develop about them.</p>
+    <p>My education gave me a language for discussing the great questions of existence. Life taught me that knowing the language is not the same as possessing all the answers. In fact, the more seriously I took the questions, the less comfortable I became with easy conclusions.</p>
+    <p>And perhaps that is not such a bad thing.</p>
   </section>
 
   <section>
-    <h2>No side door</h2>
-    <p>Some people who read here left religion behind. Others were never religious and have no interest in starting now. Both are welcome, and neither is treated as a temporary stage on the way to something else.</p>
-    <p>I will not smuggle Christian or spiritual categories in through the side door. There is no password to enlightenment here—the universe has never locked anyone out for forgetting a capital letter, a number, and a special character.</p>
+    <h2>What I stand by</h2>
+    <p>One conviction has stayed with me: human dignity does not depend on what someone believes, which tradition they belong to, or whether they believe in God at all.</p>
+    <p>A person’s worth is not an examination result. Fortunately, none of us has to submit a statement of faith before being treated with kindness.</p>
+    <p>I have spent enough time around institutions to appreciate their capacity for community and beauty, and to see how certainty can become a source of division, fear, and unnecessary suffering. I am not interested in pretending those tensions don’t exist—nor in pretending that everyone needs a religious or spiritual framework to live a deep, ethical life.</p>
+    <p>What interests me is the possibility of a more honest conversation: one where meaning, finitude, and doubt can be examined without shame, and where people can disagree without questioning one another’s humanity.</p>
   </section>
 
   <section>
-    <h2>Say hello</h2>
-    <p>This is an independent, founder-led project. No ads, no tracking, and no automated replies. If something here resonated—or if you think I got an argument completely wrong—<a href="mailto:11constantindan@gmail.com" style="color: var(--accent);">write to me</a>.</p>
+    <h2>No finished map. No easy shortcuts.</h2>
+    <p>I don’t claim to have discovered a secret passage to the meaning of life. If such a passage exists, I suspect there is a queue, some paperwork, and a rather unhelpful sign saying <em>Please consult your local institution.</em></p>
+    <p>My perspective has been shaped by theology, philosophy, personal experience, and, perhaps most importantly, conversations with people whose lives have challenged my assumptions.</p>
+    <p>I still believe that the deeper human questions deserve to be taken seriously. That beauty matters. That compassion is more than a pleasant word. That a life devoted entirely to efficiency, achievement, and the accumulation of things may leave some rather important rooms in the house unattended.</p>
+    <p>And I believe we can explore all of this without pretending to be wiser, purer, or further along than the person sitting across from us.</p>
+    <p>I have a theological degree, not a certificate of infallibility. The latter, I suspect, would be considerably more dangerous.</p>
+    <p class="signoff">I’m Constantin. I bring the questions, the occasional bad joke, and hopefully decent coffee. You bring your own story. We can start there.</p>
   </section>
 
-  <footer>
+  <section>
+    <div class="meta-grid sans">
+      <div class="meta-card">
+        <strong>M.A. Theology</strong>
+        <span>Academic background · Germany</span>
+      </div>
+      <div class="meta-card">
+        <strong>Human-led</strong>
+        <span>A real person behind the conversation</span>
+      </div>
+      <div class="meta-card">
+        <strong>No side door</strong>
+        <span>Zero religious or spiritual agenda</span>
+      </div>
+      <div class="meta-card">
+        <strong>No required beliefs</strong>
+        <span>Curiosity is enough.</span>
+      </div>
+    </div>
+    <a href="mailto:11constantindan@gmail.com" class="btn sans">Start a conversation ↗</a>
+  </section>
+
+  <footer class="sans">
     <p>Independent. Founder-led.</p>
     <p style="margin-top: 0.75rem;"><a href="index.html">Home</a> · <a href="daily.html">Daily</a> · <a href="questions.html">Questions</a> · <a href="mailto:11constantindan@gmail.com">Write to me</a></p>
     <div class="cross">
@@ -121,5 +221,6 @@
     </div>
   </footer>
 </div>
+
 </body>
 </html>
