@@ -1,14 +1,20 @@
 #!/usr/bin/env python3
 """
 Rebuild daily.html and questions.html from thoughts.md and questions.md.
-Run from inside either site directory:
-  python3 build.py
+Only regenerates a page when its source Markdown is newer than the last build.
+
+Usage (from inside either site directory):
+  python3 build.py          # incremental
+  python3 build.py --force  # rebuild everything
 """
 
+import hashlib
 import re
+import sys
 from pathlib import Path
 
 SITE = Path(__file__).parent.name
+CACHE = Path(".build-cache")
 
 STYLES = {
     "not-your-church": {
@@ -38,6 +44,25 @@ STYLES = {
         "meta_questions": "Anonymized questions and longer answers about meaning, suffering, and ordinary life without requiring belief.",
     },
 }
+
+def file_hash(path: Path) -> str:
+    if not path.exists():
+        return ""
+    return hashlib.sha256(path.read_bytes()).hexdigest()[:16]
+
+def load_cache() -> dict:
+    if not CACHE.exists():
+        return {}
+    cache = {}
+    for line in CACHE.read_text(encoding="utf-8").splitlines():
+        if "=" in line:
+            k, v = line.split("=", 1)
+            cache[k.strip()] = v.strip()
+    return cache
+
+def save_cache(cache: dict):
+    lines = [f"{k}={v}" for k, v in sorted(cache.items())]
+    CACHE.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 def parse_blocks(text: str):
     blocks = []
@@ -201,17 +226,47 @@ def render_questions(blocks, s):
 </body>
 </html>'''
 
+def needs_rebuild(src: Path, key: str, cache: dict, force: bool) -> bool:
+    if force or not src.exists():
+        return True
+    current = file_hash(src)
+    return cache.get(key) != current
+
 def main():
+    force = "--force" in sys.argv
     s = STYLES.get(SITE)
     if not s:
         raise SystemExit(f"Unknown site directory: {SITE}")
-    thoughts = Path("thoughts.md").read_text(encoding="utf-8") if Path("thoughts.md").exists() else ""
-    questions = Path("questions.md").read_text(encoding="utf-8") if Path("questions.md").exists() else ""
-    daily_blocks = parse_blocks(thoughts)
-    qa_blocks = parse_blocks(questions)
-    Path("daily.html").write_text(render_daily(daily_blocks, s), encoding="utf-8")
-    Path("questions.html").write_text(render_questions(qa_blocks, s), encoding="utf-8")
-    print(f"Rebuilt daily.html ({len(daily_blocks)} notes) and questions.html ({len(qa_blocks)} Q&As) for {s['title']}")
+
+    cache = load_cache()
+    changed = False
+
+    thoughts_path = Path("thoughts.md")
+    if needs_rebuild(thoughts_path, "thoughts", cache, force):
+        text = thoughts_path.read_text(encoding="utf-8") if thoughts_path.exists() else ""
+        blocks = parse_blocks(text)
+        Path("daily.html").write_text(render_daily(blocks, s), encoding="utf-8")
+        cache["thoughts"] = file_hash(thoughts_path)
+        print(f"Rebuilt daily.html ({len(blocks)} notes)")
+        changed = True
+    else:
+        print("daily.html up to date")
+
+    questions_path = Path("questions.md")
+    if needs_rebuild(questions_path, "questions", cache, force):
+        text = questions_path.read_text(encoding="utf-8") if questions_path.exists() else ""
+        blocks = parse_blocks(text)
+        Path("questions.html").write_text(render_questions(blocks, s), encoding="utf-8")
+        cache["questions"] = file_hash(questions_path)
+        print(f"Rebuilt questions.html ({len(blocks)} Q&As)")
+        changed = True
+    else:
+        print("questions.html up to date")
+
+    if changed:
+        save_cache(cache)
+    else:
+        print("Nothing to do.")
 
 if __name__ == "__main__":
     main()
