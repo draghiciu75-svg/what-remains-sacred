@@ -31,6 +31,19 @@
     padding: 4.5rem 0 3rem;
     border-bottom: 1px solid var(--line);
   }
+  .nav {
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 1.75rem;
+  }
+  .nav a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+  .nav a:hover { text-decoration: underline; }
   .eyebrow {
     font-family: system-ui, -apple-system, sans-serif;
     font-size: 0.75rem;
@@ -94,6 +107,7 @@
 <body>
 <div class="wrap">
   <header>
+    <div class="nav"><a href="daily.html">Daily</a> · <a href="questions.html">Questions</a> · <a href="#essays">Essays</a></div>
     <div class="eyebrow">What Remains Sacred</div>
     <h1>Where human depth still has room in the age of optimization.</h1>
     <p class="hero-lead">You do not need a spiritual life, a religious past, or an interest in God to care about meaning, suffering, responsibility, and what is left when the usual answers are gone.</p>
@@ -109,18 +123,19 @@
     <p>I will not smuggle Christian or spiritual categories in through the side door. If you still want to wrestle inside those categories, there is another project built specifically for that.</p>
   </section>
 
-  <section class="essays">
+  <section class="essays" id="essays">
     <h2>Essays</h2>
     <ul>
       <li><a href="meaning-without-a-guarantee.html">Meaning without a cosmic guarantee</a></li>
-      <li><a href="suffering-without-theodicy.html">Suffering without theodicy</a></li>
+      <li><a href="suffering-without-an-explanation.html">Suffering without an explanation</a></li>
       <li><a href="identity-without-faith.html">Identity without faith</a></li>
+      <li><a href="when-we-die.html">What remains when we die</a></li>
     </ul>
   </section>
 
   <footer>
     <p>Independent. Founder-led.</p>
-    <p style="margin-top: 0.75rem;"><a href="daily.html">Daily</a> · <a href="questions.html">Questions</a> · <a href="mailto:11constantindan@gmail.com">Write to me</a></p>
+    <p style="margin-top: 0.75rem;"><a href="mailto:11constantindan@gmail.com">Write to me</a></p>
     <div class="cross">
       If you still want to talk inside Christian language → <a href="https://draghiciu75-svg.github.io/not-your-church-faith/">Not Your Church</a>
     </div>
