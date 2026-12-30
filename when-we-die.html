@@ -5,67 +5,36 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>What remains when we die — What Remains Sacred</title>
 <meta name="description" content="Looking squarely at mortality without pretending to know what comes next.">
-<style>
-  :root {
-    --bg: #f7f4ef;
-    --text: #1c1917;
-    --muted: #57534e;
-    --accent: #7c5e3c;
-    --line: #e7e2db;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.7;
-    font-size: 1.125rem;
-  }
-  .wrap { max-width: 680px; margin: 0 auto; padding: 0 1.5rem; }
-  nav {
-    padding: 2rem 0 0;
-    font-family: system-ui, -apple-system, sans-serif;
-    font-size: 0.85rem;
-    color: var(--muted);
-  }
-  nav a { color: var(--muted); text-decoration: none; margin-right: 1.1rem; }
-  nav a:hover, nav a.active { color: var(--accent); }
-  header { padding: 2.5rem 0 2rem; border-bottom: 1px solid var(--line); }
-  h1 { font-size: clamp(1.9rem, 5vw, 2.4rem); font-weight: 500; margin: 1rem 0 0.5rem; letter-spacing: -0.02em; }
-  .meta { color: var(--muted); font-size: 0.95rem; margin-top: 0.5rem; }
-  article { padding: 2.5rem 0; }
-  h2 { font-size: 1.35rem; font-weight: 500; margin: 2rem 0 0.75rem; }
-  p { margin-bottom: 1.15rem; }
-  .close-box {
-    margin-top: 2.5rem;
-    padding: 1.5rem;
-    background: #fff;
-    border: 1px solid var(--line);
-    border-radius: 8px;
-  }
-  .close-box h3 { font-size: 1.1rem; font-weight: 500; margin-bottom: 0.75rem; }
-  .close-box p { margin-bottom: 0.6rem; font-size: 1rem; }
-  .close-box p:last-child { margin-bottom: 0; }
-  footer { padding: 2.5rem 0 3rem; font-family: system-ui, sans-serif; font-size: 0.9rem; color: var(--muted); }
-  footer a { color: var(--accent); text-decoration: none; }
-</style>
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<div class="wrap">
-  <nav>
-    <a href="index.html">Home</a>
-    <a href="daily.html">Daily</a>
-    <a href="questions.html">Questions</a>
-    <a href="journal.html">Journal</a>
-    <a href="videos.html">Videos</a>
-    <a href="about.html">About</a>
-  </nav>
-  <header>
-    <h1>What remains when we die</h1>
-    <p class="meta">Looking squarely at mortality without pretending to know what comes next.</p>
-  </header>
 
-  <article>
+<header class="site-header">
+  <div class="shell nav-wrap">
+    <a class="brand" href="index.html">“What Remains Sacred”</a>
+    <nav class="primary-nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="daily.html">Daily</a>
+      <a href="questions.html">Questions</a>
+      <a href="journal.html">Journal</a>
+      <a href="videos.html">Videos</a>
+      <a href="about.html">About</a>
+      <a class="nav-cta" href="mailto:11constantindan@gmail.com">Let’s talk</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="page-hero">
+    <div class="content-wrap">
+      <h1>What remains when we die</h1>
+    <p class="meta">Looking squarely at mortality without pretending to know what comes next.</p>
+    </div>
+  </section>
+
+  <div class="page-body">
+    <div class="content-wrap">
+<article class="prose">
     <p>Most conversations about death arrive already dressed in an answer. Either something continues, or nothing does, and the person asking is expected to choose a side before they have finished describing what they are actually afraid of.</p>
 
     <h2>The strongest version of the other view</h2>
@@ -83,11 +52,34 @@
       <p><strong>One outside thinker:</strong> Atul Gawande, <em>Being Mortal</em> — on what matters when the end is no longer abstract.</p>
     </div>
   </article>
+<div class="back-row"><a class="back-link" href="index.html">← Back to What Remains Sacred</a></div>
+    </div>
+  </div>
+</main>
 
-  <footer>
-    <p>Independent. Founder-led.</p>
-    <p style="margin-top: 1rem;"><a href="index.html">← Back to What Remains Sacred</a></p>
-  </footer>
-</div>
+<footer class="site-footer">
+  <div class="shell footer-main">
+    <div>
+      <a class="brand" href="index.html" style="color:#fff;">“What Remains Sacred”</a>
+      <p>Independent. Founder-led. Open to honest questions—and the occasional excellent coffee.</p>
+    </div>
+    <div class="footer-links">
+      <a href="daily.html">Daily Notes</a>
+      <a href="questions.html">Reader Q&amp;A</a>
+      <a href="journal.html">Private Journal</a>
+      <a href="videos.html">Short Reflections</a>
+      <a href="about.html">About</a>
+    </div>
+    <div class="footer-links">
+      <a href="mailto:11constantindan@gmail.com">Write to me ↗</a>
+      <a href="https://draghiciu75-svg.github.io/not-your-church-faith/">Not Your Church ↗</a>
+    </div>
+  </div>
+  <div class="shell footer-bottom">
+    <span>© 2026 Constantin Daniel Ziegler. Most answers still pending.</span>
+    <span>If you still want to talk inside Christian language → <a href="https://draghiciu75-svg.github.io/not-your-church-faith/">Not Your Church</a></span>
+  </div>
+</footer>
+
 </body>
 </html>

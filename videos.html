@@ -5,118 +5,37 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Short Reflections — What Remains Sacred</title>
 <meta name="description" content="Short reflections on meaning, finitude, and ordinary life without requiring belief.">
-<style>
-  :root {
-    --bg: #f7f4ef;
-    --surface: #fff;
-    --text: #1c1917;
-    --muted: #57534e;
-    --accent: #7c5e3c;
-    --line: #e7e2db;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.65;
-    font-size: 1.125rem;
-  }
-  .wrap { max-width: 680px; margin: 0 auto; padding: 0 1.5rem; }
-  nav {
-    padding: 2rem 0 0;
-    font-family: system-ui, -apple-system, sans-serif;
-    font-size: 0.85rem;
-    color: var(--muted);
-  }
-  nav a { color: var(--muted); text-decoration: none; margin-right: 1.1rem; }
-  nav a:hover, nav a.active { color: var(--accent); }
-  header {
-    padding: 3rem 0 2.5rem;
-    border-bottom: 1px solid var(--line);
-  }
-  .eyebrow {
-    font-family: system-ui, -apple-system, sans-serif;
-    font-size: 0.75rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 1rem;
-  }
-  h1 {
-    font-size: clamp(2rem, 5vw, 2.75rem);
-    font-weight: 500;
-    line-height: 1.15;
-    letter-spacing: -0.02em;
-    margin-bottom: 1rem;
-  }
-  .lead {
-    color: var(--muted);
-    font-size: 1.05rem;
-    max-width: 38em;
-  }
-  section { padding: 3rem 0; border-bottom: 1px solid var(--line); }
-  .video-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 2.25rem;
-  }
-  .video-card video {
-    width: 100%;
-    aspect-ratio: 9 / 16;
-    object-fit: cover;
-    background: #eeeae4;
-    border: 1px solid var(--line);
-    border-radius: 4px;
-    display: block;
-  }
-  .video-card h2 {
-    font-size: 1.15rem;
-    font-weight: 500;
-    margin: 0.9rem 0 0.35rem;
-  }
-  .video-card p {
-    font-size: 0.95rem;
-    color: var(--muted);
-    line-height: 1.5;
-  }
-  .video-featured {
-    max-width: 340px;
-    margin: 0 auto 2.5rem;
-  }
-  footer {
-    padding: 3rem 0 4rem;
-    font-family: system-ui, -apple-system, sans-serif;
-    font-size: 0.9rem;
-    color: var(--muted);
-  }
-  footer a { color: var(--accent); text-decoration: none; }
-  footer a:hover { text-decoration: underline; }
-  .cross {
-    margin-top: 1.5rem;
-    padding-top: 1.5rem;
-    border-top: 1px solid var(--line);
-  }
-</style>
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<div class="wrap">
-  <nav>
-    <a href="index.html">Home</a>
-    <a href="daily.html">Daily</a>
-    <a href="questions.html">Questions</a>
-    <a href="journal.html">Journal</a>
-    <a href="videos.html" class="active">Videos</a>
-  </nav>
 
-  <header>
-    <div class="eyebrow">What Remains Sacred · Short Reflections</div>
+<header class="site-header">
+  <div class="shell nav-wrap">
+    <a class="brand" href="index.html">“What Remains Sacred”</a>
+    <nav class="primary-nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="daily.html">Daily</a>
+      <a href="questions.html">Questions</a>
+      <a href="journal.html">Journal</a>
+      <a href="videos.html" class="active">Videos</a>
+      <a href="about.html">About</a>
+      <a class="nav-cta" href="mailto:11constantindan@gmail.com">Let’s talk</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="page-hero">
+    <div class="shell">
+      <div class="eyebrow">What Remains Sacred · Short Reflections</div>
     <h1>A few honest minutes in motion.</h1>
     <p class="lead">Short reflections on meaning, finitude, and ordinary life. No religious framing required. Only clips that belong in this room.</p>
-  </header>
+    </div>
+  </section>
 
-  <section>
-    <article class="video-card video-featured">
+  <div class="page-body">
+    <div class="shell">
+<article class="video-card video-featured">
       <video controls playsinline preload="metadata" src="videos/what-remains-sacred-summary.mp4"></video>
     </article>
 
@@ -139,15 +58,33 @@
         <p>The weight of a particular day does not need cosmic underwriting to be real.</p>
       </article>
     </div>
-  </section>
-
-  <footer>
-    <p>Independent. Founder-led.</p>
-    <p style="margin-top: 0.75rem;"><a href="index.html">Home</a> · <a href="daily.html">Daily</a> · <a href="questions.html">Questions</a> · <a href="mailto:11constantindan@gmail.com">Write to me</a></p>
-    <div class="cross">
-      If you still want to talk inside Christian language → <a href="https://draghiciu75-svg.github.io/not-your-church-faith/">Not Your Church</a>
     </div>
-  </footer>
-</div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="shell footer-main">
+    <div>
+      <a class="brand" href="index.html" style="color:#fff;">“What Remains Sacred”</a>
+      <p>Independent. Founder-led. Open to honest questions—and the occasional excellent coffee.</p>
+    </div>
+    <div class="footer-links">
+      <a href="daily.html">Daily Notes</a>
+      <a href="questions.html">Reader Q&amp;A</a>
+      <a href="journal.html">Private Journal</a>
+      <a href="videos.html">Short Reflections</a>
+      <a href="about.html">About</a>
+    </div>
+    <div class="footer-links">
+      <a href="mailto:11constantindan@gmail.com">Write to me ↗</a>
+      <a href="https://draghiciu75-svg.github.io/not-your-church-faith/">Not Your Church ↗</a>
+    </div>
+  </div>
+  <div class="shell footer-bottom">
+    <span>© 2026 Constantin Daniel Ziegler. Most answers still pending.</span>
+    <span>If you still want to talk inside Christian language → <a href="https://draghiciu75-svg.github.io/not-your-church-faith/">Not Your Church</a></span>
+  </div>
+</footer>
+
 </body>
 </html>

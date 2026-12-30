@@ -9,188 +9,43 @@
 <meta property="og:description" content="A welcoming kitchen table where nobody expects you to have solved existence before the toast goes cold.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://draghiciu75-svg.github.io/what-remains-sacred/about.html">
-<style>
-  :root {
-    --bg: #f6f2eb;
-    --bg-soft: #efe9df;
-    --surface: #ffffff;
-    --text: #1c1917;
-    --muted: #5c554e;
-    --accent: #855832;
-    --line: #e4ddd3;
-    --radius: 14px;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.72;
-    font-size: 1.1rem;
-  }
-  a { color: var(--accent); text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  .sans { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
-  .topbar {
-    position: sticky;
-    top: 0;
-    z-index: 20;
-    background: rgba(246, 242, 235, 0.92);
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--line);
-  }
-  .topbar-inner {
-    max-width: 1060px;
-    margin: 0 auto;
-    padding: 1rem 1.5rem;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    flex-wrap: wrap;
-  }
-  .brand {
-    font-size: 0.82rem;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    font-weight: 700;
-    color: var(--text);
-  }
-  .brand:hover { text-decoration: none; }
-  nav { display: flex; flex-wrap: wrap; gap: 1.25rem; font-size: 0.9rem; }
-  nav a { color: var(--muted); }
-  nav a:hover, nav a.active { color: var(--accent); text-decoration: none; font-weight: 500; }
-
-  .wrap { max-width: 680px; margin: 0 auto; padding: 0 1.5rem; }
-  header {
-    padding: 4rem 0 2.5rem;
-    border-bottom: 1px solid var(--line);
-  }
-  .eyebrow {
-    font-size: 0.76rem;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--accent);
-    font-weight: 600;
-    margin-bottom: 1rem;
-  }
-  h1 {
-    font-size: clamp(2.1rem, 5vw, 2.9rem);
-    font-weight: 500;
-    line-height: 1.15;
-    letter-spacing: -0.02em;
-  }
-
-  section { padding: 3rem 0; border-bottom: 1px solid var(--line); }
-  h2 {
-    font-size: 1.45rem;
-    font-weight: 500;
-    margin-bottom: 1.2rem;
-    letter-spacing: -0.01em;
-  }
-  p { margin-bottom: 1.2rem; }
-  p:last-child { margin-bottom: 0; }
-  .signoff {
-    margin-top: 2rem;
-    padding-top: 1.5rem;
-    border-top: 1px solid var(--line);
-    font-style: italic;
-    color: var(--text);
-  }
-
-  .meta-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1rem;
-    margin-bottom: 2rem;
-  }
-  .section-banner {
-    margin: 0 0 1.6rem;
-    border-radius: var(--radius);
-    overflow: hidden;
-    border: 1px solid var(--line);
-    background: var(--bg-soft);
-  }
-  .section-banner img {
-    display: block;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 16 / 9;
-    object-fit: cover;
-  }
-  .meta-card {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    padding: 1.25rem;
-  }
-  .meta-card strong {
-    display: block;
-    font-size: 0.95rem;
-    color: var(--accent);
-    margin-bottom: 0.25rem;
-  }
-  .meta-card span {
-    font-size: 0.88rem;
-    color: var(--muted);
-  }
-  .btn {
-    display: inline-block;
-    padding: 0.8rem 1.45rem;
-    border-radius: 999px;
-    background: var(--accent);
-    color: #fff;
-    font-size: 0.92rem;
-    font-weight: 600;
-    text-decoration: none;
-  }
-  .btn:hover { background: #6f4726; text-decoration: none; }
-
-  footer {
-    padding: 2.5rem 0 4rem;
-    font-size: 0.9rem;
-    color: var(--muted);
-  }
-  .cross {
-    margin-top: 1.5rem;
-    padding-top: 1.5rem;
-    border-top: 1px solid var(--line);
-  }
-  @media (max-width: 560px) {
-    .meta-grid { grid-template-columns: 1fr; }
-  }
-</style>
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-<div class="topbar">
-  <div class="topbar-inner">
-    <a href="index.html" class="brand sans">What Remains Sacred</a>
-    <nav class="sans">
+<header class="site-header">
+  <div class="shell nav-wrap">
+    <a class="brand" href="index.html">“What Remains Sacred”</a>
+    <nav class="primary-nav" aria-label="Main navigation">
       <a href="index.html">Home</a>
       <a href="daily.html">Daily</a>
       <a href="questions.html">Questions</a>
       <a href="journal.html">Journal</a>
       <a href="videos.html">Videos</a>
       <a href="about.html" class="active">About</a>
+      <a class="nav-cta" href="mailto:11constantindan@gmail.com">Let’s talk</a>
     </nav>
   </div>
-</div>
+</header>
 
-<div class="wrap">
-  <header>
-    <div class="eyebrow sans">A personal introduction</div>
+<main>
+  <section class="page-hero">
+    <div class="content-wrap">
+      <div class="eyebrow sans">A personal introduction</div>
     <h1>I’m Constantin. I studied theology. And, somewhat inconveniently, I still have questions.</h1>
-  </header>
+    </div>
+  </section>
 
-  <section>
+  <div class="page-body">
+    <div class="content-wrap">
+<section class="page-section prose">
     <p>I hold a Master of Arts in Theology, earned in Germany—a slightly ironic credential for a website that asks nothing of your beliefs. I went on to work with organisations in both Germany and the United States, meeting people whose lives, convictions, hopes, and doubts were often very different from my own.</p>
     <p>Over the years, I met people who found a home in religion, people who struggled to remain in it, people who had walked away and were trying to make sense of what remained, and people who had never been religious in the first place. They rarely behaved like the neat examples in textbooks. Real human beings have an unfortunate habit of being more complicated than the theories we develop about them.</p>
     <p>One conviction has stayed with me: human dignity does not depend on what someone believes, which tradition they belong to, or whether they believe in God at all. A person’s worth is not an examination result. Fortunately, none of us has to submit a statement of faith before being treated with kindness.</p>
     <p>I have a theological degree, not a certificate of infallibility. The latter, I suspect, would be considerably more dangerous.</p>
   </section>
 
-  <section>
+  <section class="page-section prose">
     <h2>Why this space exists</h2>
     <figure class="section-banner">
       <img src="./img/editorial/kitchen-table-coffee.webp" alt="A ceramic cup of coffee, an open notebook, a pen, and a small potted plant on a wooden kitchen table in morning light" loading="lazy" decoding="async">
@@ -205,7 +60,7 @@
     <p>After all, we have been handed an entire universe to wonder about, a life to make something of, and an inner life that deserves considerably more attention than we normally spare it. It would be a dreadful pity to spend the whole trip obsessively checking our luggage.</p>
   </section>
 
-  <section>
+  <section class="page-section prose">
     <div class="eyebrow sans">A Human Project</div>
     <h2>There is a person on the other side.</h2>
     <p>When you write to me, your words reach a real person. Not an algorithm earnestly performing empathy, not an automated voice disguised as an old friend, and certainly not a chatbot that has just discovered the word <em>profound</em> and intends to drop it into every other sentence like a confetti cannon.</p>
@@ -217,7 +72,7 @@
     <p class="signoff">I’m Constantin. I bring the questions, the occasional bad joke, and hopefully decent coffee. You bring your own story. We can start there.</p>
   </section>
 
-  <section>
+  <section class="page-section prose">
     <div class="meta-grid sans">
       <div class="meta-card">
         <strong>M.A. Theology</strong>
@@ -238,15 +93,33 @@
     </div>
     <a href="mailto:11constantindan@gmail.com" class="btn sans">Let’s talk ↗</a>
   </section>
-
-  <footer class="sans">
-    <p>Independent. Founder-led.</p>
-    <p style="margin-top: 0.75rem;"><a href="index.html">Home</a> · <a href="daily.html">Daily</a> · <a href="questions.html">Questions</a> · <a href="mailto:11constantindan@gmail.com">Write to me</a></p>
-    <div class="cross">
-      If you still want to talk inside Christian language → <a href="https://draghiciu75-svg.github.io/not-your-church-faith/">Not Your Church</a>
     </div>
-  </footer>
-</div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="shell footer-main">
+    <div>
+      <a class="brand" href="index.html" style="color:#fff;">“What Remains Sacred”</a>
+      <p>Independent. Founder-led. Open to honest questions—and the occasional excellent coffee.</p>
+    </div>
+    <div class="footer-links">
+      <a href="daily.html">Daily Notes</a>
+      <a href="questions.html">Reader Q&amp;A</a>
+      <a href="journal.html">Private Journal</a>
+      <a href="videos.html">Short Reflections</a>
+      <a href="about.html">About</a>
+    </div>
+    <div class="footer-links">
+      <a href="mailto:11constantindan@gmail.com">Write to me ↗</a>
+      <a href="https://draghiciu75-svg.github.io/not-your-church-faith/">Not Your Church ↗</a>
+    </div>
+  </div>
+  <div class="shell footer-bottom">
+    <span>© 2026 Constantin Daniel Ziegler. Most answers still pending.</span>
+    <span>If you still want to talk inside Christian language → <a href="https://draghiciu75-svg.github.io/not-your-church-faith/">Not Your Church</a></span>
+  </div>
+</footer>
 
 </body>
 </html>

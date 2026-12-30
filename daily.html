@@ -5,60 +5,36 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Daily — What Remains Sacred</title>
 <meta name="description" content="Short notes on meaning, suffering, and ordinary life without requiring belief.">
-<style>
-  :root {
-    --bg: #f7f4ef;
-    --text: #1c1917;
-    --muted: #57534e;
-    --accent: #7c5e3c;
-    --line: #e7e2db;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.7;
-    font-size: 1.125rem;
-  }
-  .wrap { max-width: 680px; margin: 0 auto; padding: 0 1.5rem; }
-  nav {
-    padding: 2rem 0 0;
-    font-family: system-ui, -apple-system, sans-serif;
-    font-size: 0.85rem;
-    color: var(--muted);
-  }
-  nav a { color: var(--muted); text-decoration: none; margin-right: 1.1rem; }
-  nav a:hover, nav a.active { color: var(--accent); }
-  header { padding: 2.5rem 0 2rem; border-bottom: 1px solid var(--line); }
-  h1 { font-size: clamp(1.9rem, 5vw, 2.4rem); font-weight: 500; margin: 1rem 0 0.5rem; letter-spacing: -0.02em; }
-  .intro { color: var(--muted); font-size: 1rem; margin-top: 0.5rem; }
-  .note { padding: 2.25rem 0; border-bottom: 1px solid var(--line); }
-  .note-date { font-family: system-ui, sans-serif; font-size: 0.8rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.4rem; }
-  .note h2 { font-size: 1.35rem; font-weight: 500; margin-bottom: 0.75rem; letter-spacing: -0.01em; }
-  .note p { margin-bottom: 0.9rem; }
-  .note .question { margin-top: 1rem; font-style: italic; color: var(--muted); }
-  footer { padding: 2.5rem 0 3rem; font-family: system-ui, sans-serif; font-size: 0.9rem; color: var(--muted); }
-  footer a { color: var(--accent); text-decoration: none; }
-  .ask { margin-top: 1.25rem; }
-</style>
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<div class="wrap">
-  <nav>
-    <a href="index.html">Home</a>
-    <a href="daily.html" class="active">Daily</a>
-    <a href="questions.html">Questions</a>
-    <a href="journal.html">Journal</a>
-    <a href="videos.html">Videos</a>
-    <a href="about.html">About</a>
-  </nav>
-  <header>
-    <h1>Daily</h1>
-    <p class="intro">Short notes on Tuesdays, Thursdays, and Saturdays. One honest observation and one question. No religious framing required.</p>
-  </header>
 
-  <article class="note">
+<header class="site-header">
+  <div class="shell nav-wrap">
+    <a class="brand" href="index.html">“What Remains Sacred”</a>
+    <nav class="primary-nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="daily.html" class="active">Daily</a>
+      <a href="questions.html">Questions</a>
+      <a href="journal.html">Journal</a>
+      <a href="videos.html">Videos</a>
+      <a href="about.html">About</a>
+      <a class="nav-cta" href="mailto:11constantindan@gmail.com">Let’s talk</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="page-hero">
+    <div class="content-wrap">
+      <h1>Daily</h1>
+    <p class="intro">Short notes on Tuesdays, Thursdays, and Saturdays. One honest observation and one question. No religious framing required.</p>
+    </div>
+  </section>
+
+  <div class="page-body">
+    <div class="content-wrap">
+<article class="note">
     <div class="note-date">29 December 2026</div>
     <h2>What still matters when nothing is guaranteed</h2>
     <p>A lot of people assume that without a larger story the ordinary things lose their weight. In practice the opposite often happens. When nothing is promised to outlast you, the particular person in front of you, the particular hour you still have, becomes harder to treat as disposable.</p>
@@ -73,12 +49,33 @@
 <p>Both can be honest. The difficulty is noticing when a word is still doing useful work and when it is only filling silence.</p>
 <p class="question">Which words do you still use that no longer quite mean what they once did?</p>
   </article>
+    </div>
+  </div>
+</main>
 
-  <footer>
-    <p>Independent. Founder-led.</p>
-    <p class="ask"><a href="questions.html">Questions & answers</a> · <a href="mailto:11constantindan@gmail.com">Ask a question</a></p>
-    <p style="margin-top: 1rem;"><a href="index.html">← Back to What Remains Sacred</a></p>
-  </footer>
-</div>
+<footer class="site-footer">
+  <div class="shell footer-main">
+    <div>
+      <a class="brand" href="index.html" style="color:#fff;">“What Remains Sacred”</a>
+      <p>Independent. Founder-led. Open to honest questions—and the occasional excellent coffee.</p>
+    </div>
+    <div class="footer-links">
+      <a href="daily.html">Daily Notes</a>
+      <a href="questions.html">Reader Q&amp;A</a>
+      <a href="journal.html">Private Journal</a>
+      <a href="videos.html">Short Reflections</a>
+      <a href="about.html">About</a>
+    </div>
+    <div class="footer-links">
+      <a href="mailto:11constantindan@gmail.com">Write to me ↗</a>
+      <a href="https://draghiciu75-svg.github.io/not-your-church-faith/">Not Your Church ↗</a>
+    </div>
+  </div>
+  <div class="shell footer-bottom">
+    <span>© 2026 Constantin Daniel Ziegler. Most answers still pending.</span>
+    <span>If you still want to talk inside Christian language → <a href="https://draghiciu75-svg.github.io/not-your-church-faith/">Not Your Church</a></span>
+  </div>
+</footer>
+
 </body>
 </html>
