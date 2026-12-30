@@ -3,20 +3,24 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>What Remains Sacred</title>
+<title>What Remains Sacred — Meaning, Finitude & Humanity</title>
 <meta name="description" content="You do not need a spiritual life, a religious past, or an interest in God to care about meaning, suffering, responsibility, and what is left when the usual answers are gone.">
 <meta property="og:title" content="What Remains Sacred">
-<meta property="og:description" content="You do not need a spiritual life, a religious past, or an interest in God to care about meaning, suffering, responsibility, and what is left when the usual answers are gone.">
+<meta property="og:description" content="Where human depth still has room in the age of optimization.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://draghiciu75-svg.github.io/what-remains-sacred/">
 <style>
   :root {
-    --bg: #f7f4ef;
-    --surface: #fff;
+    --bg: #f6f2eb;
+    --bg-soft: #efe9df;
+    --surface: #ffffff;
     --text: #1c1917;
-    --muted: #57534e;
-    --accent: #7c5e3c;
-    --line: #e7e2db;
+    --muted: #5c554e;
+    --accent: #855832;
+    --accent-soft: #f0e6db;
+    --line: #e4ddd3;
+    --shadow: 0 12px 32px rgba(28, 25, 23, 0.06);
+    --radius: 14px;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -24,123 +28,483 @@
     background: var(--bg);
     color: var(--text);
     line-height: 1.65;
-    font-size: 1.125rem;
+    font-size: 1.08rem;
   }
-  .wrap { max-width: 680px; margin: 0 auto; padding: 0 1.5rem; }
-  nav {
-    padding: 2rem 0 0;
-    font-family: system-ui, -apple-system, sans-serif;
-    font-size: 0.85rem;
-    color: var(--muted);
-  }
-  nav a { color: var(--muted); text-decoration: none; margin-right: 1.1rem; }
-  nav a:hover, nav a.active { color: var(--accent); }
-  header {
-    padding: 2.5rem 0 3rem;
+  a { color: inherit; }
+  .wrap { max-width: 1060px; margin: 0 auto; padding: 0 1.5rem; }
+  .sans { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(246, 242, 235, 0.92);
+    backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--line);
   }
+  .topbar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 0;
+    flex-wrap: wrap;
+  }
+  .brand {
+    font-size: 0.82rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    font-weight: 700;
+    text-decoration: none;
+    color: var(--text);
+  }
+  nav { display: flex; flex-wrap: wrap; gap: 1.25rem; font-size: 0.9rem; }
+  nav a { color: var(--muted); text-decoration: none; transition: color 0.15s; }
+  nav a:hover, nav a.active { color: var(--accent); font-weight: 500; }
+
+  .hero {
+    padding: 4.5rem 0 4rem;
+    background: radial-gradient(circle at 80% 15%, rgba(133, 88, 50, 0.08), transparent 55%);
+    border-bottom: 1px solid var(--line);
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.25fr 0.85fr;
+    gap: 3.5rem;
+    align-items: center;
+  }
   .eyebrow {
-    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 0.76rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 1rem;
+  }
+  h1 {
+    font-size: clamp(2.3rem, 4.8vw, 3.35rem);
+    font-weight: 500;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.35rem;
+  }
+  h1 em { font-style: italic; color: var(--accent); }
+  .hero-lead {
+    font-size: 1.2rem;
+    line-height: 1.55;
+    margin-bottom: 1.1rem;
+  }
+  .hero-sub {
+    color: var(--muted);
+    font-size: 1.02rem;
+    margin-bottom: 2rem;
+  }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 0.85rem; }
+  .btn {
+    display: inline-block;
+    padding: 0.8rem 1.4rem;
+    border-radius: 999px;
+    font-size: 0.92rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: transform 0.15s, background 0.15s, border-color 0.15s;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+    border: 1px solid var(--accent);
+  }
+  .btn-primary:hover { transform: translateY(-1px); background: #6f4726; }
+  .btn-ghost {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--line);
+  }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+  .portrait-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .portrait-frame {
+    aspect-ratio: 4 / 4.4;
+    background: linear-gradient(145deg, #e7ded0, #d4c4ae);
+    overflow: hidden;
+  }
+  .portrait-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .portrait-meta { padding: 1.25rem 1.4rem; }
+  .portrait-meta strong { display: block; font-size: 1.02rem; margin-bottom: 0.2rem; }
+  .portrait-meta span { font-size: 0.86rem; color: var(--muted); }
+
+  section { padding: 4.5rem 0; border-bottom: 1px solid var(--line); }
+  .sec-head { max-width: 660px; margin-bottom: 2.5rem; }
+  h2 {
+    font-size: clamp(1.75rem, 3.2vw, 2.25rem);
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+    margin-bottom: 0.85rem;
+  }
+  h2 em { font-style: italic; color: var(--accent); }
+  .sec-lead { color: var(--muted); font-size: 1.04rem; }
+
+  .cards-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.35rem;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 1.85rem;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.18s, border-color 0.18s, box-shadow 0.18s;
+  }
+  .card:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent);
+    box-shadow: var(--shadow);
+  }
+  .card-num {
     font-size: 0.75rem;
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--accent);
-    margin-bottom: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 0.7rem;
   }
-  h1 {
-    font-size: clamp(2.2rem, 5.5vw, 3.1rem);
-    font-weight: 500;
-    line-height: 1.15;
-    letter-spacing: -0.02em;
-    margin-bottom: 1.5rem;
-  }
-  .hero-lead {
+  .card h3 {
     font-size: 1.3rem;
-    line-height: 1.45;
-    margin-bottom: 1.5rem;
-  }
-  .hero-sub {
-    color: var(--muted);
-    font-size: 1.05rem;
-    max-width: 40em;
-  }
-  .byline {
-    margin-top: 2.5rem;
-    font-family: system-ui, -apple-system, sans-serif;
-    font-size: 0.9rem;
-    color: var(--muted);
-  }
-  .byline strong { color: var(--text); font-weight: 600; }
-  section { padding: 3.5rem 0; border-bottom: 1px solid var(--line); }
-  h2 {
-    font-size: 1.5rem;
     font-weight: 500;
-    margin-bottom: 1.25rem;
-    letter-spacing: -0.01em;
+    line-height: 1.3;
+    margin-bottom: 0.7rem;
   }
-  p { margin-bottom: 1.15rem; }
-  p:last-child { margin-bottom: 0; }
-  .essays ul { list-style: none; padding: 0; }
-  .essays li { margin-bottom: 0.85rem; color: var(--muted); }
-  footer {
-    padding: 3rem 0 4rem;
-    font-family: system-ui, -apple-system, sans-serif;
-    font-size: 0.9rem;
-    color: var(--muted);
+  .card p { color: var(--muted); font-size: 0.96rem; margin-bottom: 1.25rem; }
+  .card-link {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--accent);
   }
-  footer a { color: var(--accent); text-decoration: none; }
-  footer a:hover { text-decoration: underline; }
+
+  .photo-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.25rem;
+  }
+  .photo-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+    text-decoration: none;
+    transition: transform 0.18s, border-color 0.18s, box-shadow 0.18s;
+  }
+  .photo-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent);
+    box-shadow: var(--shadow);
+  }
+  .photo-thumb {
+    aspect-ratio: 4 / 3;
+    background: linear-gradient(135deg, #dfd4c3, #c4b299);
+    overflow: hidden;
+  }
+  .photo-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .photo-body { padding: 1.2rem; }
+  .photo-body .card-num { margin-bottom: 0.35rem; }
+  .photo-body h3 { font-size: 1.15rem; font-weight: 500; margin-bottom: 0.35rem; }
+  .photo-body p { font-size: 0.9rem; color: var(--muted); line-height: 1.45; }
+
+  .pillars {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+  .pillar h3 { font-size: 1.2rem; font-weight: 500; margin-bottom: 0.5rem; }
+  .pillar p { color: var(--muted); font-size: 0.96rem; }
+
+  .banner-card {
+    background: var(--bg-soft);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+  .banner-card h3 { font-size: 1.55rem; font-weight: 500; margin-bottom: 0.5rem; }
+  .banner-card p { color: var(--muted); max-width: 540px; }
+
+  .quote-block {
+    max-width: 720px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .quote-block blockquote {
+    font-size: clamp(1.35rem, 2.8vw, 1.75rem);
+    font-style: italic;
+    line-height: 1.45;
+    color: var(--text);
+    margin-bottom: 1rem;
+  }
+  .quote-block .sans { font-size: 0.88rem; color: var(--muted); }
+
+  footer { padding: 3.5rem 0 4rem; font-size: 0.9rem; color: var(--muted); }
+  .footer-top {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 2rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .footer-links { display: flex; flex-wrap: wrap; gap: 1.25rem; }
+  .footer-links a { color: var(--muted); text-decoration: none; }
+  .footer-links a:hover { color: var(--accent); }
   .cross {
-    margin-top: 1.5rem;
-    padding-top: 1.5rem;
-    border-top: 1px solid var(--line);
+    margin-top: 1.75rem;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .cross a { color: var(--accent); text-decoration: none; font-weight: 500; }
+  .cross a:hover { text-decoration: underline; }
+
+  @media (max-width: 860px) {
+    .hero-grid, .cards-2, .pillars { grid-template-columns: 1fr; }
+    .photo-grid { grid-template-columns: repeat(2, 1fr); }
+    .portrait-card { max-width: 380px; }
+  }
+  @media (max-width: 520px) {
+    .photo-grid { grid-template-columns: 1fr; }
   }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <nav>
-    <a href="index.html" class="active">Home</a>
-    <a href="daily.html">Daily</a>
-    <a href="questions.html">Questions</a>
-    <a href="journal.html">Journal</a>
-    <a href="videos.html">Videos</a>
-    <a href="about.html">About</a>
-  </nav>
 
-  <header>
-    <div class="eyebrow">What Remains Sacred</div>
-    <h1>Where human depth still has room in the age of optimization.</h1>
-    <p class="hero-lead">You do not need a spiritual life, a religious past, or an interest in God to care about meaning, suffering, responsibility, and what is left when the usual answers are gone.</p>
-    <p class="hero-sub">This is a space for people who have left religion, for atheists and agnostics, and for anyone who never found spirituality interesting in the first place.</p>
-    <div class="byline"><strong>Constantin Daniel Ziegler</strong><br>Writer · 20+ years of listening through loss, doubt, and life transitions</div>
-  </header>
-
-  <section>
-    <h2>About</h2>
-    <p>I was trained as a theologian, and two decades of sitting with people in hard seasons taught me that the most important human questions do not require religious or spiritual language to be taken seriously.</p>
-    <p>What Remains Sacred is for anyone who wants to talk about meaning, finitude, ethics, grief, identity, and ordinary life without being required to adopt, retain, or even discuss a spiritual framework.</p>
-    <p>Some visitors left religion behind. Others were never religious and have no desire to become so. Both are welcome. Neither is treated as a temporary stage on the way to something else.</p>
-    <p>I will not smuggle Christian or spiritual categories in through the side door. If you still want to wrestle inside those categories, there is another project built specifically for that.</p>
-  </section>
-
-  <section class="essays" id="essays">
-    <h2>Essays</h2>
-    <ul>
-      <li>Meaning without a cosmic guarantee (coming soon)</li>
-      <li>Suffering without an explanation (coming soon)</li>
-      <li>Identity without faith (coming soon)</li>
-      <li>What remains when we die (coming soon)</li>
-    </ul>
-  </section>
-
-  <footer>
-    <p>Independent. Founder-led.</p>
-    <p style="margin-top: 0.75rem;"><a href="mailto:11constantindan@gmail.com">Write to me</a></p>
-    <div class="cross">
-      If you still want to talk inside Christian language → <a href="https://draghiciu75-svg.github.io/not-your-church-faith/">Not Your Church</a>
-    </div>
-  </footer>
+<div class="topbar">
+  <div class="wrap topbar-inner">
+    <a href="index.html" class="brand sans">What Remains Sacred</a>
+    <nav class="sans">
+      <a href="index.html" class="active">Home</a>
+      <a href="daily.html">Daily</a>
+      <a href="questions.html">Questions</a>
+      <a href="journal.html">Journal</a>
+      <a href="videos.html">Videos</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
 </div>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow sans">Meaning · Finitude · Humanity</div>
+      <h1>Where human depth still has room <em>in the age of optimization.</em></h1>
+      <p class="hero-lead">You do not need a spiritual life, a religious past, or an interest in God to care about meaning, suffering, responsibility, and what is left when the usual answers are gone.</p>
+      <p class="hero-sub">A welcoming table for people who left religion behind, for atheists and agnostics, and for anyone who never found spirituality interesting in the first place.</p>
+      <div class="btn-row sans">
+        <a href="#essays" class="btn btn-primary">Read the essays →</a>
+        <a href="daily.html" class="btn btn-ghost">Today’s note</a>
+      </div>
+    </div>
+
+    <aside class="portrait-card">
+      <div class="portrait-frame">
+        <img src="images/portrait.jpg" alt="Constantin Daniel Ziegler" onerror="this.style.display='none'">
+      </div>
+      <div class="portrait-meta sans">
+        <strong>Constantin Daniel Ziegler</strong>
+        <span>Writer · 20+ years of listening through loss, doubt, and life transitions</span>
+      </div>
+    </aside>
+  </div>
+</header>
+
+<section id="essays">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow sans">Start where you are</div>
+      <h2>The questions that don’t disappear <em>when the slogans do.</em></h2>
+      <p class="sec-lead">No labels to wear and no belief system required. Pick the question closest to what you are actually carrying right now.</p>
+    </div>
+
+    <div class="cards-2">
+      <a href="meaning-without-a-guarantee.html" class="card">
+        <div>
+          <div class="card-num sans">01 · Meaning</div>
+          <h3>Meaning without a cosmic guarantee</h3>
+          <p>If nothing outlives us, does any of it still matter—or does finitude make attention more urgent?</p>
+        </div>
+        <span class="card-link sans">Read the essay →</span>
+      </a>
+
+      <a href="suffering-without-an-explanation.html" class="card">
+        <div>
+          <div class="card-num sans">02 · Suffering</div>
+          <h3>Suffering without an explanation</h3>
+          <p>Facing senseless, unchosen pain honestly when “everything happens for a reason” feels insulting.</p>
+        </div>
+        <span class="card-link sans">Read the essay →</span>
+      </a>
+
+      <a href="identity-without-faith.html" class="card">
+        <div>
+          <div class="card-num sans">03 · Identity</div>
+          <h3>Identity without faith</h3>
+          <p>What replaces shared language, weekly rituals, and belonging after you walk away—or if you never had them.</p>
+        </div>
+        <span class="card-link sans">Read the essay →</span>
+      </a>
+
+      <a href="when-we-die.html" class="card">
+        <div>
+          <div class="card-num sans">04 · Finitude</div>
+          <h3>What remains when we die</h3>
+          <p>Looking squarely at mortality without pretending to know what comes next.</p>
+        </div>
+        <span class="card-link sans">Read the essay →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow sans">Explore at your own pace</div>
+      <h2>One quiet space. <em>Four ways in.</em></h2>
+      <p class="sec-lead">No password to enlightenment required—the universe has never locked anyone out for forgetting a capital letter, a number, and a special character.</p>
+    </div>
+
+    <div class="photo-grid">
+      <a href="daily.html" class="photo-card">
+        <div class="photo-thumb">
+          <img src="images/card-daily.jpg" alt="Open horizon" onerror="this.style.display='none'">
+        </div>
+        <div class="photo-body">
+          <div class="card-num sans">01 / Tue · Thu · Sat</div>
+          <h3>Daily Notes</h3>
+          <p>One honest observation and one question worth sitting with.</p>
+        </div>
+      </a>
+
+      <a href="questions.html" class="photo-card">
+        <div class="photo-thumb">
+          <img src="images/card-questions.jpg" alt="Coffee and conversation" onerror="this.style.display='none'">
+        </div>
+        <div class="photo-body">
+          <div class="card-num sans">02 / Reader Q&A</div>
+          <h3>Questions</h3>
+          <p>Real questions from readers, answered directly and without clichés.</p>
+        </div>
+      </a>
+
+      <a href="journal.html" class="photo-card">
+        <div class="photo-thumb">
+          <img src="images/card-journal.jpg" alt="Quiet library and notebook" onerror="this.style.display='none'">
+        </div>
+        <div class="photo-body">
+          <div class="card-num sans">03 / Offline</div>
+          <h3>Private Journal</h3>
+          <p>Stored strictly in your browser. Zero accounts, zero cloud.</p>
+        </div>
+      </a>
+
+      <a href="videos.html" class="photo-card">
+        <div class="photo-thumb">
+          <img src="images/card-videos.jpg" alt="Quiet path" onerror="this.style.display='none'">
+        </div>
+        <div class="photo-body">
+          <div class="card-num sans">04 / In Motion</div>
+          <h3>Short Reflections</h3>
+          <p>A handful of calm vertical clips on ordinary Tuesdays and meaning.</p>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow sans">Ground rules</div>
+      <h2>A few things I stand by.</h2>
+    </div>
+    <div class="pillars">
+      <div class="pillar">
+        <h3>No side door</h3>
+        <p>I will not smuggle Christian or spiritual categories into the conversation. Neither disbelief nor doubt is treated as a temporary stage on the way to something else.</p>
+      </div>
+      <div class="pillar">
+        <h3>Humanity first</h3>
+        <p>Basic human dignity, ethics, and grief belong to everyone. The best questions do not require a religious dress code to be taken seriously.</p>
+      </div>
+      <div class="pillar">
+        <h3>Honest limits</h3>
+        <p>I have a theology degree and twenty years of listening to people in hard seasons, which mostly taught me how much I still don’t know.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="banner-card">
+      <div>
+        <div class="eyebrow sans">Free printable PDF · No email gate</div>
+        <h3>A Quiet Field Guide for Doubters</h3>
+        <p>Seven essays gathered into one clean, printable 11-page PDF to read offline with a cup of coffee.</p>
+      </div>
+      <a href="quiet-field-guide.pdf" class="btn btn-primary sans">Download PDF ↓</a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap quote-block">
+    <blockquote>“I will share what I think. I will listen to what you think. Neither of us has to pretend to have the final answer.”</blockquote>
+    <div class="sans"><a href="about.html" style="color: var(--accent); text-decoration: none;">Read my story →</a> &nbsp;·&nbsp; <a href="mailto:11constantindan@gmail.com" style="color: var(--accent); text-decoration: none;">Write to me →</a></div>
+  </div>
+</section>
+
+<footer class="sans">
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <strong style="color: var(--text);">What Remains Sacred</strong><br>
+        Independent. Founder-led. Open to honest questions—and the occasional excellent coffee.
+      </div>
+      <div class="footer-links">
+        <a href="daily.html">Daily</a>
+        <a href="questions.html">Questions</a>
+        <a href="journal.html">Journal</a>
+        <a href="videos.html">Videos</a>
+        <a href="about.html">About</a>
+        <a href="mailto:11constantindan@gmail.com">Email</a>
+      </div>
+    </div>
+    <div class="cross">
+      <span>© 2026 Constantin Daniel Ziegler</span>
+      <span>If you still want to talk inside Christian language → <a href="https://draghiciu75-svg.github.io/not-your-church-faith/">Not Your Church</a></span>
+    </div>
+  </div>
+</footer>
+
 </body>
 </html>
