@@ -215,6 +215,11 @@
   }
   .footer-bottom a { color: #e2c59d; text-decoration: underline; text-underline-offset: 3px; }
 
+  @media (max-width: 720px) {
+    .nav-wrap { height: auto; padding: 12px 0; }
+    .primary-nav { gap: 12px; font-size: 0.82rem; }
+    .primary-nav a { white-space: nowrap; }
+  }
   @media (max-width: 860px) {
     .hero-layout, .dilemma-grid, .topic-grid, .values-row, .footer-main { grid-template-columns: 1fr; }
     .hero-founder-card { justify-self: start; }
@@ -402,7 +407,7 @@
   <div class="shell footer-main">
     <div>
       <a class="brand" href="index.html" style="color:#fff;">“What Remains Sacred”</a>
-      <p>Independent. Founder-led. Open to honest questions—and the occasional excellent coffee.</p>
+      <p>Independent. Founder-led. Not therapy. In acute crisis: 988 (US/CA) · 112 (EU/RO) · 0800 111 0 111 (DE).</p>
     </div>
     <div class="footer-links">
       <a href="daily.html">Daily Notes</a>
