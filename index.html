@@ -224,7 +224,16 @@
     .hero-layout, .dilemma-grid, .topic-grid, .values-row, .footer-main { grid-template-columns: 1fr; }
     .hero-founder-card { justify-self: start; }
   }
-</style>
+
+ a:focus-visible, button:focus-visible { outline: 3px solid #bd9564; outline-offset: 4px; }
+ section[id] { scroll-margin-top: 100px; }
+ @media (max-width:720px) { .site-header {position:static;} .primary-nav {width:100%;gap:8px 14px;} .primary-nav a {min-height:36px;display:inline-flex;align-items:center;} }
+ @media (max-width:480px) { .shell {width:calc(100% - 32px);} .hero h1 {font-size:clamp(2.2rem,11vw,3rem);} .hero-layout {gap:24px;} .pdf-box {padding:24px;} .hero-founder-card {max-width:300px;} }
+ @media (prefers-reduced-motion:reduce) { html {scroll-behavior:auto;} *,*::before,*::after {transition:none!important;} }
+ </style>
+<link rel="canonical" href="https://draghiciu75-svg.github.io/what-remains-sacred/">
+<meta property="og:image" content="https://draghiciu75-svg.github.io/what-remains-sacred/img/editorial/sunrise-ridge.webp">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
 
@@ -232,13 +241,13 @@
   <div class="shell nav-wrap">
     <a class="brand" href="index.html">“What Remains Sacred”</a>
     <nav class="primary-nav" aria-label="Main navigation">
-      <a href="index.html" class="active">Home</a>
-      <a href="daily.html">Daily</a>
+      <a href="index.html" class="active" aria-current="page">Home</a>
+      <a href="daily.html">Notes</a>
       <a href="questions.html">Questions</a>
       <a href="journal.html">Journal</a>
       <a href="videos.html">Videos</a>
       <a href="about.html">About</a>
-      <a class="nav-cta" href="mailto:11constantindan@gmail.com">Let’s talk</a>
+      <a class="nav-cta" href="the-open-door.html">The Open Door</a>
     </nav>
   </div>
 </header>
@@ -255,9 +264,9 @@
         <p class="hero-strong">I take human questions seriously — and my own certainty with a grain of salt.</p>
         <div class="hero-actions">
           <a class="button button-coral" href="#essays">Read the essays →</a>
-          <a class="button button-ghost" href="daily.html">Today’s note →</a>
+          <a class="button button-ghost" href="#field-guide">Get the free field guide ↓</a>
         </div>
-        <p class="hero-trust-note">Independent and founder-led. Honest conversations, thoughtful reflection.</p>
+        <p class="hero-trust-note">Independent writing by Constantin Daniel Ziegler. Free to read.</p>
       </div>
       <aside class="hero-founder-card">
         <div class="hero-founder-frame">
@@ -266,7 +275,7 @@
         <div class="founder-caption">
           <span>Created and hosted by</span>
           <strong>Constantin Daniel Ziegler</strong>
-          <small>Writer · 20+ years of listening through loss, doubt, and life transitions</small>
+          <small>Writer · M.A. Theology · Former pastor</small>
         </div>
       </aside>
     </div>
@@ -283,25 +292,25 @@
       </div>
       <div class="dilemma-grid">
         <a class="dilemma-card" href="meaning-without-a-guarantee.html">
-          <small>01 · Meaning</small>
+          <small>Meaning</small>
           <strong>Meaning without a cosmic guarantee</strong>
           <p>If nothing outlives us, does any of it still matter—or does finitude make attention more urgent?</p>
           <span>Read the essay →</span>
         </a>
         <a class="dilemma-card" href="suffering-without-an-explanation.html">
-          <small>02 · Suffering</small>
+          <small>Suffering</small>
           <strong>Suffering without an explanation</strong>
           <p>Facing unchosen pain honestly when “everything happens for a reason” feels insulting.</p>
           <span>Read the essay →</span>
         </a>
         <a class="dilemma-card" href="identity-without-faith.html">
-          <small>03 · Identity</small>
+          <small>Identity</small>
           <strong>Identity without faith</strong>
           <p>What replaces shared language, weekly rituals, and belonging after you walk away—or if you never had them.</p>
           <span>Read the essay →</span>
         </a>
         <a class="dilemma-card" href="when-we-die.html">
-          <small>04 · Finitude</small>
+          <small>Finitude</small>
           <strong>What remains when we die</strong>
           <p>Looking squarely at mortality without pretending to know what comes next.</p>
           <span>Read the essay →</span>
@@ -324,8 +333,8 @@
           <img src="./img/editorial/ocean.webp" alt="Open sea beneath a quiet sky" loading="lazy" onerror="this.style.display='none'">
           <span class="topic-shade"></span>
           <span class="topic-content">
-            <small>01 / Tue · Thu · Sat</small>
-            <strong>Daily Notes</strong>
+            <small>Notes</small>
+            <strong>Notes</strong>
             <em>One honest observation and one question worth sitting with.</em>
           </span>
         </a>
@@ -333,27 +342,27 @@
           <img src="./img/editorial/kitchen-table-coffee.webp" alt="Coffee ready for conversation" loading="lazy" onerror="this.style.display='none'">
           <span class="topic-shade"></span>
           <span class="topic-content">
-            <small>02 / Reader Q&amp;A</small>
+            <small>Questions</small>
             <strong>Questions</strong>
-            <em>Real questions from readers, answered plainly and without clichés.</em>
+            <em>Questions worth exploring, answered plainly and without clichés.</em>
           </span>
         </a>
         <a class="topic-card" href="journal.html">
           <img src="./img/editorial/library.webp" alt="Quiet library shelves" loading="lazy" onerror="this.style.display='none'">
           <span class="topic-shade"></span>
           <span class="topic-content">
-            <small>03 / Offline</small>
-            <strong>Private Journal</strong>
-            <em>Stored strictly in your browser. Zero accounts, zero cloud.</em>
+            <small>Local storage</small>
+            <strong>Local Journal</strong>
+            <em>Stored in this browser, not uploaded. No account required.</em>
           </span>
         </a>
         <a class="topic-card" href="videos.html">
           <img src="./img/editorial/talk.webp" alt="Unhurried conversation" loading="lazy" onerror="this.style.display='none'">
           <span class="topic-shade"></span>
           <span class="topic-content">
-            <small>04 / In Motion</small>
+            <small>Video</small>
             <strong>Short Reflections</strong>
-            <em>A handful of calm vertical clips on ordinary Tuesdays and meaning.</em>
+            <em>Watch a short introduction to the project.</em>
           </span>
         </a>
       </div>
@@ -380,13 +389,13 @@
     </div>
   </section>
 
-  <section class="pdf-section section-pad">
+  <section class="pdf-section section-pad" id="field-guide">
     <div class="shell">
       <div class="pdf-box">
         <div>
           <p class="eyebrow light-eyebrow">Free printable PDF · No email gate</p>
           <h2>A Quiet Field Guide for Doubters</h2>
-          <p>Seven essays gathered into one clean, printable 11-page PDF to read offline with a cup of coffee.</p>
+          <p>Seven essays on faith, doubt, and life beyond religion, collected in a free 11-page printable PDF.</p>
         </div>
         <a class="button button-dark" href="./downloads/a-quiet-field-guide-for-doubters.pdf" download>Download PDF ↓</a>
       </div>
@@ -398,7 +407,7 @@
     <div class="shell quote-inner">
       <p class="eyebrow">A simple conviction</p>
       <blockquote>“I will share what I think. I will listen to what you think. Neither of us has to pretend to have the final answer.”</blockquote>
-      <a class="button button-coral" href="about.html">Read my story →</a>
+      <a class="button button-coral" href="the-open-door.html">Read The Open Door →</a>
     </div>
   </section>
 </main>
@@ -407,24 +416,24 @@
   <div class="shell footer-main">
     <div>
       <a class="brand" href="index.html" style="color:#fff;">“What Remains Sacred”</a>
-      <p>Independent. Founder-led. Not therapy. In acute crisis: 988 (US/CA) · 112 (EU/RO) · 0800 111 0 111 (DE).</p>
+      <p>Independent. Founder-led. Not therapy. For emergencies, contact local emergency services.</p>
     </div>
     <div class="footer-links">
-      <a href="daily.html">Daily Notes</a>
-      <a href="questions.html">Reader Q&amp;A</a>
-      <a href="journal.html">Private Journal</a>
+      <a href="daily.html">Notes</a>
+      <a href="questions.html">Questions</a>
+      <a href="journal.html">Local Journal</a>
       <a href="videos.html">Short Reflections</a>
       <a href="about.html">About</a>
     </div>
     <div class="footer-links">
       <a href="privacy.html">Privacy Policy</a>
-      <a href="terms.html">Terms &amp; Refunds</a>
+      <a href="terms.html">Terms of use</a>
       <a href="mailto:11constantindan@gmail.com">Write to me ↗</a>
       <a href="https://draghiciu75-svg.github.io/not-your-church-faith/">Not Your Church ↗</a>
     </div>
   </div>
   <div class="shell footer-bottom">
-    <span>© 2026 Constantin Daniel Ziegler. Most answers still pending.</span>
+    <span>© 2026–2027 Constantin Daniel Ziegler. Most answers still pending.</span>
     <span>If you still want to talk inside Christian language → <a href="https://draghiciu75-svg.github.io/not-your-church-faith/">Not Your Church</a></span>
   </div>
 </footer>

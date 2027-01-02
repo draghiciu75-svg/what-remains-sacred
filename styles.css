@@ -277,3 +277,15 @@ button.primary:hover { background: var(--green2); border-color: var(--green2); t
   .meta-grid, .video-grid { grid-template-columns: 1fr; }
   .shell, .content-wrap { width: min(100% - 32px, 1140px); }
 }
+
+/* Launch accessibility and small-screen improvements */
+a:focus-visible, button:focus-visible, input:focus-visible { outline:3px solid #bd9564; outline-offset:4px; }
+section[id], div[id] { scroll-margin-top:100px; }
+.entry-text { overflow-wrap:anywhere; }
+.journal-label { display:block; font-size:.9rem; font-weight:600; margin-bottom:8px; }
+.journal-warning { font-size:.9rem; color:var(--muted); margin-top:1.5rem; }
+#statusMsg { min-width:0; overflow-wrap:anywhere; }
+#importFile { max-width:100%; min-width:0; }
+@media (max-width:720px) { .site-header { position:static; } .primary-nav { width:100%; gap:8px 14px; } .primary-nav a { min-height:36px; display:inline-flex; align-items:center; } }
+@media (max-width:480px) { .journal-card { padding:16px; } .entry { padding:16px; } .entry-meta { gap:12px; } }
+@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *, *::before, *::after { transition:none!important; } }

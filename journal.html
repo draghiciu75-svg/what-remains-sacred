@@ -3,9 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Private Journal — What Remains Sacred</title>
+<title>Local Journal — What Remains Sacred</title>
 <meta name="description" content="A quiet, offline journal stored only in your browser. No account, no cloud.">
 <link rel="stylesheet" href="styles.css">
+<link rel="canonical" href="https://draghiciu75-svg.github.io/what-remains-sacred/journal.html">
+<meta property="og:image" content="https://draghiciu75-svg.github.io/what-remains-sacred/img/editorial/sunrise-ridge.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="https://draghiciu75-svg.github.io/what-remains-sacred/journal.html">
+<meta property="og:title" content="Local Journal — What Remains Sacred">
+<meta property="og:description" content="A quiet, offline journal stored only in your browser. No account, no cloud.">
 </head>
 <body>
 
@@ -14,12 +20,12 @@
     <a class="brand" href="index.html">“What Remains Sacred”</a>
     <nav class="primary-nav" aria-label="Main navigation">
       <a href="index.html">Home</a>
-      <a href="daily.html">Daily</a>
+      <a href="daily.html">Notes</a>
       <a href="questions.html">Questions</a>
-      <a href="journal.html" class="active">Journal</a>
+      <a href="journal.html" class="active" aria-current="page">Journal</a>
       <a href="videos.html">Videos</a>
       <a href="about.html">About</a>
-      <a class="nav-cta" href="mailto:11constantindan@gmail.com">Let’s talk</a>
+      <a class="nav-cta" href="the-open-door.html">The Open Door</a>
     </nav>
   </div>
 </header>
@@ -27,26 +33,26 @@
 <main>
   <section class="page-hero">
     <div class="content-wrap">
-      <div class="eyebrow">What Remains Sacred · Private Journal</div>
-    <h1>A quiet page that only your browser can read.</h1>
-    <p class="lead">No account, no cloud, no framing required. Write down what is actually on your mind—it stays strictly on this device.</p>
+      <div class="eyebrow">What Remains Sacred · Local Journal</div>
+    <h1>A quiet place to write.</h1>
+    <p class="lead">Entries are stored in this browser's local storage, not sent to me. They are not password-protected or encrypted by this site. Anyone with access to this browser or software on this site’s hosting origin may be able to read them. Avoid storing sensitive records, especially on a shared device.</p>
     </div>
   </section>
 
   <div class="page-body">
     <div class="content-wrap">
-<section class="page-section"><div class="journal-card"><textarea id="noteInput" placeholder="Write down a thought, a question, or something you are still sorting out..."></textarea>
+<section class="page-section"><div class="journal-card"><label for="noteInput" class="journal-label">Your entry</label><textarea id="noteInput" placeholder="Write down a thought, a question, or something you are still sorting out..."></textarea>
     <div class="controls">
       <button class="primary" id="saveBtn">Save entry</button>
-      <span class="status" id="statusMsg"></span>
+      <span class="status" id="statusMsg" role="status" aria-live="polite"></span>
     </div></div></section>
 
   <section class="page-section">
     <div id="entriesList"></div>
-    <div class="tools-bar">
+    <p class="journal-warning">A backup is an unencrypted JSON file. Keep it safe. Clearing browser data may permanently erase your journal.</p><div class="tools-bar">
       <button id="exportBtn">Backup (.json)</button>
-      <label class="file-label" for="importFile">Import backup</label>
-      <input type="file" id="importFile" accept=".json" style="display:none;">
+      <label for="importFile" class="journal-label">Import backup:</label>
+      <input type="file" id="importFile" accept=".json,application/json">
       <button id="clearBtn">Erase all</button>
     </div>
   </section>
@@ -61,21 +67,21 @@
       <p>Independent. Founder-led. Open to honest questions—and the occasional excellent coffee.</p>
     </div>
     <div class="footer-links">
-      <a href="daily.html">Daily Notes</a>
-      <a href="questions.html">Reader Q&amp;A</a>
-      <a href="journal.html">Private Journal</a>
+      <a href="daily.html">Notes</a>
+      <a href="questions.html">Questions</a>
+      <a href="journal.html">Local Journal</a>
       <a href="videos.html">Short Reflections</a>
       <a href="about.html">About</a>
     </div>
     <div class="footer-links">
       <a href="privacy.html">Privacy Policy</a>
-      <a href="terms.html">Terms &amp; Refunds</a>
+      <a href="terms.html">Terms of use</a>
       <a href="mailto:11constantindan@gmail.com">Write to me ↗</a>
       <a href="https://draghiciu75-svg.github.io/not-your-church-faith/">Not Your Church ↗</a>
     </div>
   </div>
   <div class="shell footer-bottom">
-    <span>© 2026 Constantin Daniel Ziegler. Most answers still pending.</span>
+    <span>© 2026–2027 Constantin Daniel Ziegler. Most answers still pending.</span>
     <span>If you still want to talk inside Christian language → <a href="https://draghiciu75-svg.github.io/not-your-church-faith/">Not Your Church</a></span>
   </div>
 </footer>
@@ -85,91 +91,90 @@
   const input = document.getElementById('noteInput');
   const list = document.getElementById('entriesList');
   const status = document.getElementById('statusMsg');
-
+  function validEntries(value) {
+    return Array.isArray(value) && value.every(e => e && typeof e.text === 'string' &&
+      typeof e.date === 'string' && Number.isFinite(Date.parse(e.date)));
+  }
   function loadEntries() {
-    try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; }
-    catch { return []; }
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return [];
+    const entries = JSON.parse(raw);
+    if (!validEntries(entries)) throw new Error('Invalid stored data');
+    return entries;
   }
-
-  function saveEntries(entries) {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
-  }
-
+  function saveEntries(entries) { localStorage.setItem(STORAGE_KEY, JSON.stringify(entries)); }
+  function flash(msg) { status.textContent = msg; }
   function render() {
-    const entries = loadEntries();
-    if (!entries.length) {
-      list.innerHTML = '<p class="empty">Nothing saved yet. Start whenever you are ready.</p>';
+    let entries;
+    try { entries = loadEntries(); } catch {
+      list.textContent = 'Journal storage is unavailable or contains unreadable data. Your saved data has not been changed.';
       return;
     }
-    list.innerHTML = entries.map(e => `
-      <article class="entry">
-        <div class="entry-meta">
-          <span>${new Date(e.date).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' })}</span>
-          <button class="delete-btn" onclick="deleteEntry(${e.id})">Delete</button>
-        </div>
-        <div class="entry-text"></div>
-      </article>
-    `).join('');
-    list.querySelectorAll('.entry-text').forEach((el, i) => {
-      el.textContent = entries[i].text;
+    list.replaceChildren();
+    if (!entries.length) {
+      const empty = document.createElement('p');
+      empty.className = 'empty';
+      empty.textContent = 'Nothing saved yet. Start whenever you are ready.';
+      list.append(empty); return;
+    }
+    entries.forEach((entry,index) => {
+      const card = document.createElement('article');
+      card.className = 'entry';
+      const meta = document.createElement('div');
+      meta.className = 'entry-meta';
+      const date = document.createElement('span');
+      date.textContent = new Date(entry.date).toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short'});
+      const remove = document.createElement('button');
+      remove.className='delete-btn'; remove.type='button'; remove.textContent='Delete';
+      remove.addEventListener('click', () => {
+        if (!confirm('Delete this entry?')) return;
+        try {
+          const current = loadEntries();
+          if (JSON.stringify(current[index]) !== JSON.stringify(entry)) {
+            render(); flash('The journal changed. Please select the entry again.'); return;
+          }
+          current.splice(index,1); saveEntries(current); render(); flash('Entry deleted.');
+        } catch { flash('Could not delete the entry.'); }
+      });
+      const body = document.createElement('div'); body.className='entry-text'; body.textContent=entry.text;
+      meta.append(date,remove); card.append(meta,body); list.append(card);
     });
   }
-
-  function flash(msg) {
-    status.textContent = msg;
-    setTimeout(() => { status.textContent = ''; }, 2500);
-  }
-
   document.getElementById('saveBtn').addEventListener('click', () => {
     const text = input.value.trim();
-    if (!text) return;
-    const entries = loadEntries();
-    entries.unshift({ id: Date.now(), date: new Date().toISOString(), text });
-    saveEntries(entries);
-    input.value = '';
-    render();
-    flash('Saved locally.');
+    if (!text) { flash('Write something before saving.'); return; }
+    try {
+      const entries=loadEntries(); entries.unshift({id:Date.now(),date:new Date().toISOString(),text});
+      saveEntries(entries); input.value=''; render(); flash('Saved in this browser.');
+    } catch { flash('Could not save. Storage may be full or unavailable. Your draft is still here.'); }
   });
-
-  window.deleteEntry = function(id) {
-    const entries = loadEntries().filter(e => e.id !== id);
-    saveEntries(entries);
-    render();
-  };
-
   document.getElementById('exportBtn').addEventListener('click', () => {
-    const blob = new Blob([JSON.stringify(loadEntries(), null, 2)], { type: 'application/json' });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = 'what-remains-sacred-journal.json';
-    a.click();
+    try {
+      const blob=new Blob([JSON.stringify(loadEntries(),null,2)],{type:'application/json'});
+      const url=URL.createObjectURL(blob), a=document.createElement('a');
+      a.href=url; a.download='what-remains-sacred-journal.json';
+      document.body.append(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),1000);
+      flash('Backup download started. Keep the unencrypted file somewhere safe.');
+    } catch { flash('Could not export the journal.'); }
   });
-
-  document.getElementById('importFile').addEventListener('change', (ev) => {
-    const file = ev.target.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      try {
-        const imported = JSON.parse(reader.result);
-        if (Array.isArray(imported)) {
-          saveEntries(imported);
-          render();
-          flash('Backup imported.');
-        }
-      } catch { flash('Invalid JSON file.'); }
-    };
-    reader.readAsText(file);
+  document.getElementById('importFile').addEventListener('change', async (ev) => {
+    const file=ev.target.files[0]; ev.target.value='';
+    if(!file) return;
+    try {
+      if(file.size>5*1024*1024) throw new Error('File too large');
+      const imported=JSON.parse(await file.text());
+      if(!validEntries(imported)) throw new Error('Invalid backup format');
+      if(!confirm('Importing replaces all current journal entries. Continue?')) return;
+      const clean=imported.map(({date,text},i)=>({id:Date.now()+i,date,text}));
+      saveEntries(clean); render(); flash('Backup imported.');
+    } catch { flash('Could not import: choose a valid journal JSON backup under 5 MB. Existing entries have not been changed.'); }
   });
-
   document.getElementById('clearBtn').addEventListener('click', () => {
-    if (confirm('Erase all journal entries from this browser? This cannot be undone.')) {
-      localStorage.removeItem(STORAGE_KEY);
-      render();
-      flash('All local entries erased.');
-    }
+    if(!confirm('Erase all journal entries from this browser? This cannot be undone.')) return;
+    try { localStorage.removeItem(STORAGE_KEY); render(); flash('All local entries erased.'); }
+    catch { flash('Could not erase journal storage.'); }
   });
-
+  window.addEventListener('storage',e=>{if(!e.key||e.key===STORAGE_KEY)render();});
   render();
 </script>
 </body>
