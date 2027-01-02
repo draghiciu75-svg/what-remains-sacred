@@ -16,8 +16,8 @@ def blocks(path):
             meta[k] = val.strip()
         body = "\n".join(lines).strip()
         match = re.search(r"\nQuestion:\s*(.+)$", body, re.DOTALL)
-        if match and not meta.get("question"):
-            meta["question"] = match.group(1).strip()
+        if match:
+            meta["followup"] = match.group(1).strip()
             body = body[:match.start()].strip()
         if meta.get("title") or body:
             yield meta, body
@@ -27,9 +27,15 @@ def render(path, kind):
     for meta, body in blocks(path):
         title = meta.get("title", "")
         question = meta.get("question", "")
+        followup = meta.get("followup", "")
+        if kind == "note":
+            question = followup or question
         paras = "\n".join("<p>" + escape(p.strip()) + "</p>" for p in body.split("\n\n") if p.strip())
         q = ('<p class="question">' + escape(question) + '</p>') if question and (kind == "note" or question != title) else ""
-        paras = paras + q if kind == "note" else q + paras
+        if kind == "note":
+            paras = paras + q
+        else:
+            paras = q + paras + ("\n<p>" + escape(followup) + "</p>" if followup else "")
         result.append(f'<article class="{kind}"><div class="{kind}-date">{escape(meta.get("date", ""))}</div><h2>{escape(title)}</h2>{paras}</article>')
     return "\n\n".join(result) or '<p class="empty">No entries published yet.</p>'
 
