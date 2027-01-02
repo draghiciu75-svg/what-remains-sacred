@@ -6,9 +6,9 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>What Remains Sacred — Meaning, Finitude &amp; Humanity</title>
-<meta name="description" content="Where human depth still has room in the age of optimization. A welcoming space for people who left religion, atheists, agnostics, and anyone who never found spirituality interesting.">
+<meta name="description" content="Free independent essays and a printable field guide by Constantin Daniel Ziegler about meaning, suffering, doubt and humanity. No required religious or spiritual beliefs.">
 <meta property="og:title" content="What Remains Sacred">
-<meta property="og:description" content="Where human depth still has room in the age of optimization.">
+<meta property="og:description" content="Free essays on meaning, suffering, responsibility and life without ready-made answers. No belief system required.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://draghiciu75-svg.github.io/what-remains-sacred/">
 <style>
@@ -234,6 +234,10 @@
  @media (prefers-reduced-motion:reduce) { html {scroll-behavior:auto;} *,*::before,*::after {transition:none!important;} }
   .skip-link { position:absolute; left:16px; top:-100px; z-index:100; padding:10px 16px; background:#fff; color:#000; border-radius:8px; font-weight:700; }
  .skip-link:focus { top:12px; }
+ 
+ /* Navigation can wrap without clipping at intermediate screen widths. */
+ @media(max-width:1000px){.nav-wrap{height:auto;min-height:74px;padding:12px 0;gap:12px;} .primary-nav{gap:10px 16px;}}
+ @media(max-width:720px){.primary-nav a{min-height:44px;} .primary-nav{gap:4px 14px;}}
  </style>
 <link rel="canonical" href="https://draghiciu75-svg.github.io/what-remains-sacred/">
 <meta property="og:image" content="https://draghiciu75-svg.github.io/what-remains-sacred/img/social-card.jpg">
@@ -250,7 +254,7 @@
   <div class="shell nav-wrap">
     <a class="brand" href="index.html">“What Remains Sacred”</a>
     <nav class="primary-nav" aria-label="Main navigation">
-      <a href="index.html" class="active" aria-current="page">Home</a>
+      <a href="index.html#essays">Essays</a>
       <a href="daily.html">Notes</a>
       <a href="questions.html">Questions</a>
       <a href="journal.html">Journal</a>
@@ -268,8 +272,8 @@
       <div>
         <p class="eyebrow">Meaning · Finitude · Humanity</p>
         <h1>What Remains Sacred</h1>
-        <p class="hero-sub">Where human depth still has room in the age of optimization.</p>
-        <p class="hero-lead">You do not need a spiritual life, a religious past, or an interest in God to care about meaning, suffering, responsibility, and what is left when the usual answers are gone.</p>
+        <p class="hero-sub">Essays on meaning, suffering, responsibility, and how to live without ready-made answers.</p>
+        <p class="hero-lead">Where human depth still has room in the age of optimization. You do not need a religious past, a spiritual life, or an interest in God to be here.</p>
         <p class="hero-strong">I take human questions seriously — and my own certainty with a grain of salt.</p>
         <div class="hero-actions">
           <a class="button button-coral" href="#essays">Read the essays →</a>
@@ -328,6 +332,19 @@
     </div>
   </section>
 
+  <section class="pdf-section section-pad" id="field-guide">
+    <div class="shell">
+      <div class="pdf-box">
+        <div>
+          <p class="eyebrow light-eyebrow">Free printable PDF · No email gate</p>
+          <h2>A Quiet Field Guide for Doubters</h2>
+          <p>Seven essays on faith, doubt, and life beyond religion, collected in a free 11-page printable PDF.</p>
+        </div>
+        <a class="button button-dark" href="./downloads/a-quiet-field-guide-for-doubters.pdf" download>Download PDF ↓</a>
+      </div>
+    </div>
+  </section>
+
   <section class="explore-section section-pad">
     <div class="shell">
       <div class="section-heading">
@@ -342,7 +359,7 @@
           <img src="./img/editorial/ocean.webp" alt="Open sea beneath a quiet sky" loading="lazy" onerror="this.style.display='none'">
           <span class="topic-shade"></span>
           <span class="topic-content">
-            <small>Notes</small>
+            
             <strong>Notes</strong>
             <em>One honest observation and one question worth sitting with.</em>
           </span>
@@ -351,7 +368,7 @@
           <img src="./img/editorial/kitchen-table-coffee.webp" alt="Coffee ready for conversation" loading="lazy" onerror="this.style.display='none'">
           <span class="topic-shade"></span>
           <span class="topic-content">
-            <small>Questions</small>
+            
             <strong>Questions</strong>
             <em>Questions worth exploring, answered plainly and without clichés.</em>
           </span>
@@ -392,24 +409,13 @@
         </div>
         <div>
           <h3>Honest limits</h3>
-          <p>I have a theology degree and twenty years of listening, which mostly taught me how much I still don’t know.</p>
+          <p>I have a theology degree and years of experience listening to people, which mostly taught me how much I still don’t know.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="pdf-section section-pad" id="field-guide">
-    <div class="shell">
-      <div class="pdf-box">
-        <div>
-          <p class="eyebrow light-eyebrow">Free printable PDF · No email gate</p>
-          <h2>A Quiet Field Guide for Doubters</h2>
-          <p>Seven essays on faith, doubt, and life beyond religion, collected in a free 11-page printable PDF.</p>
-        </div>
-        <a class="button button-dark" href="./downloads/a-quiet-field-guide-for-doubters.pdf" download>Download PDF ↓</a>
-      </div>
-    </div>
-  </section>
+  
 
   <section class="quote-section">
     <div class="quote-bg" aria-hidden="true"></div>
@@ -437,8 +443,7 @@
     <div class="footer-links">
       <a href="privacy.html">Privacy Policy</a>
       <a href="terms.html">Terms of use</a>
-      <a href="mailto:11constantindan@gmail.com">Write to me ↗</a>
-      <a href="https://draghiciu75-svg.github.io/not-your-church-faith/">Not Your Church ↗</a>
+      <a href="the-open-door.html">The Open Door</a>
     </div>
   </div>
   <div class="shell footer-bottom">
