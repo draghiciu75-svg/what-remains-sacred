@@ -289,3 +289,12 @@ section[id], div[id] { scroll-margin-top:100px; }
 @media (max-width:720px) { .site-header { position:static; } .primary-nav { width:100%; gap:8px 14px; } .primary-nav a { min-height:36px; display:inline-flex; align-items:center; } }
 @media (max-width:480px) { .journal-card { padding:16px; } .entry { padding:16px; } .entry-meta { gap:12px; } }
 @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *, *::before, *::after { transition:none!important; } }
+
+.skip-link { position:absolute; left:16px; top:-100px; z-index:100; padding:10px 16px; background:#fff; color:#000; border-radius:8px; font-weight:700; }
+.skip-link:focus { top:12px; }
+.transcript { margin:12px 4px 4px; font-size:.92rem; line-height:1.6; }
+.transcript summary { cursor:pointer; font-weight:700; }
+.transcript p { margin-top:10px; }
+.prose p a:not(.btn) { text-decoration:underline; text-underline-offset:3px; }
+.page-section .eyebrow { color:var(--gold-ink); }
+.page-hero .intro a { color:#f0d6b0; text-decoration:underline; }
