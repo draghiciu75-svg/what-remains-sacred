@@ -234,6 +234,20 @@
  @media (prefers-reduced-motion:reduce) { html {scroll-behavior:auto;} *,*::before,*::after {transition:none!important;} }
   .skip-link { position:absolute; left:16px; top:-100px; z-index:100; padding:10px 16px; background:#fff; color:#000; border-radius:8px; font-weight:700; }
  .skip-link:focus { top:12px; }
+  .latest { padding:28px 0; border-bottom:1px solid rgba(20,45,39,.14); }
+ .latest-label { font-size:.74rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase; }
+ .latest h2 { font:700 1.5rem/1.25 var(--serif); margin:6px 0; }
+ .latest p:last-of-type { max-width:70ch; }
+ @media (max-width:600px) { .hero-image { background-image: linear-gradient(90deg, rgba(13,34,29,.88), rgba(13,34,29,.45)), url("./img/editorial/sunrise-ridge-900.webp"); } }
+
+@media (max-width:720px) {
+  .nav-wrap { column-gap:11px; row-gap:4px; justify-content:flex-start; padding:10px 0 4px; }
+  .nav-wrap .primary-nav { display:contents; }
+  .nav-wrap .brand { order:0; font-size:.85rem; letter-spacing:0; }
+  .nav-wrap .primary-nav a.nav-cta { order:1; margin-left:auto; padding:6px 10px; font-size:.72rem; }
+  .nav-wrap::after { content:""; order:2; flex-basis:100%; }
+  .nav-wrap .primary-nav a { order:3; min-height:36px; display:inline-flex; align-items:center; font-size:.76rem; }
+}
  </style>
 <link rel="canonical" href="https://draghiciu75-svg.github.io/what-remains-sacred/">
 <meta property="og:image" content="https://draghiciu75-svg.github.io/what-remains-sacred/img/social-card.jpg">
@@ -242,6 +256,8 @@
 <meta property="og:image:alt" content="What Remains Sacred">
 <meta property="og:site_name" content="What Remains Sacred">
 <meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "What Remains Sacred", "url": "https://draghiciu75-svg.github.io/what-remains-sacred/", "author": {"@type": "Person", "name": "Constantin Daniel Ziegler", "url": "https://draghiciu75-svg.github.io/what-remains-sacred/about.html"}}</script>
+<link rel="alternate" type="application/rss+xml" title="What Remains Sacred notes" href="feed.xml">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -279,7 +295,7 @@
       </div>
       <aside class="hero-founder-card">
         <div class="hero-founder-frame">
-          <img src="images/portrait.jpg" alt="Constantin Daniel Ziegler" onerror="this.style.display='none'">
+          <img width="900" height="671" src="images/portrait.jpg" alt="Constantin Daniel Ziegler" onerror="this.style.display='none'">
         </div>
         <div class="founder-caption">
           <span>Created and hosted by</span>
@@ -289,6 +305,12 @@
       </aside>
     </div>
   </section>
+
+  <div class="latest"><div class="shell">
+<!-- LATEST:START -->
+<p class="latest-label">Latest note · 29 December 2026</p><h2><a href="daily.html#n-2026-12-29">What still matters when nothing is guaranteed</a></h2><p>A lot of people assume that without a larger story the ordinary things lose their weight. In practice the opposite often happens. When nothing is promised to outlast you, the particular person in front of you, the particular hour you still have, becomes harder to treat as disposable.</p>
+<!-- LATEST:END -->
+</div></div>
 
   <section class="dilemma-section section-pad" id="essays">
     <div class="shell">
@@ -339,7 +361,7 @@
       </div>
       <div class="topic-grid">
         <a class="topic-card" href="daily.html">
-          <img src="./img/editorial/ocean.webp" alt="Open sea beneath a quiet sky" loading="lazy" onerror="this.style.display='none'">
+          <img width="1000" height="665" src="./img/editorial/ocean.webp" alt="Open sea beneath a quiet sky" loading="lazy" onerror="this.style.display='none'">
           <span class="topic-shade"></span>
           <span class="topic-content">
             <small>Notes</small>
@@ -348,7 +370,7 @@
           </span>
         </a>
         <a class="topic-card" href="questions.html">
-          <img src="./img/editorial/kitchen-table-coffee.webp" alt="Coffee ready for conversation" loading="lazy" onerror="this.style.display='none'">
+          <img width="1000" height="562" src="./img/editorial/kitchen-table-coffee.webp" alt="Coffee ready for conversation" loading="lazy" onerror="this.style.display='none'">
           <span class="topic-shade"></span>
           <span class="topic-content">
             <small>Questions</small>
@@ -357,7 +379,7 @@
           </span>
         </a>
         <a class="topic-card" href="journal.html">
-          <img src="./img/editorial/library.webp" alt="Quiet library shelves" loading="lazy" onerror="this.style.display='none'">
+          <img width="1000" height="586" src="./img/editorial/library.webp" alt="Quiet library shelves" loading="lazy" onerror="this.style.display='none'">
           <span class="topic-shade"></span>
           <span class="topic-content">
             <small>Local storage</small>
@@ -366,7 +388,7 @@
           </span>
         </a>
         <a class="topic-card" href="videos.html">
-          <img src="./img/editorial/talk.webp" alt="Unhurried conversation" loading="lazy" onerror="this.style.display='none'">
+          <img width="1000" height="1293" src="./img/editorial/talk.webp" alt="Unhurried conversation" loading="lazy" onerror="this.style.display='none'">
           <span class="topic-shade"></span>
           <span class="topic-content">
             <small>Video</small>

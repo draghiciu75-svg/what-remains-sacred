@@ -19,6 +19,7 @@
 <meta property="og:title" content="Local Journal — What Remains Sacred">
 <meta property="og:description" content="A quiet, offline journal stored only in your browser. No account, no cloud.">
 <meta property="og:type" content="website">
+<link rel="alternate" type="application/rss+xml" title="What Remains Sacred notes" href="feed.xml">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -183,6 +184,7 @@
     catch { flash('Could not erase journal storage.'); }
   });
   window.addEventListener('storage',e=>{if(!e.key||e.key===STORAGE_KEY)render();});
+  window.addEventListener('beforeunload',e=>{if(input.value.trim()){e.preventDefault();e.returnValue='';}});
   render();
 </script>
 </body>
